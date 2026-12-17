@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sağlık demo: danışan yolculuğu</title>
+<meta name="claude:search" content="Psikolog, diyetisyen ve fizyoterapist için klinik-editoryal tarzda demo web sitesi şablonu. Ziyaretçi destek aradığı konuyu seçer; site ona özel açıklama, süreç, önerilen paket ve boş saatleri gösteren bir randevu takvimiyle yol gösterir. Üstteki seçiciyle sektör, fotoğraflar ve içerik değişir. Beyaz zemin, ince çizgiler, serif başlıklar, büyük fotoğraflar; muayenehane, klinik, danışmanlık sitesi şablonu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1d1d1b;--mute:#6a6964;--line:#e3e0da;--bg2:#f6f4f0;--b:#1f4e5a;--bt:#e9f0f1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:#fff;color:var(--ink);font:16.5px/1.6 "Instrument Sans",-apple-system,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{margin:0;font-family:Newsreader,Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.015em;line-height:1.1}
+h2{font-size:clamp(32px,3.8vw,46px)}
+h3{font-size:24px}
+p{margin:0}
+a{color:var(--b)}
+button{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+.w{max-width:1240px;margin:0 auto;padding-inline:max(20px,4vw)}
+section{padding-block:clamp(64px,8vw,112px)}
+.bg2{background:var(--bg2)}
+.lbl{display:block;font-size:14px;font-weight:600;color:var(--b);margin-bottom:14px}
+.lead{font-size:18px;color:var(--mute);margin-top:16px;max-width:36em}
+.small{font-size:14px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:3px;background:var(--b);color:#fff;font-weight:600;font-size:16px;border:1px solid var(--b);cursor:pointer;text-decoration:none;transition:background .15s,color .15s}
+.btn:hover{background:color-mix(in srgb,var(--b) 85%,#000)}
+.btn.o{background:transparent;color:var(--b)}
+.btn.o:hover{background:var(--b);color:#fff}
+.arrow{font-weight:600;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.ph{background:var(--bg2);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+
+/* demo seçici */
+.demo{background:#1d1d1b;color:#bdbab3;font-size:13px}
+.demo .w{display:flex;align-items:center;justify-content:center;gap:12px;min-height:42px;flex-wrap:wrap;padding-block:5px}
+.seg{display:inline-flex;gap:2px}
+.seg button{border:0;background:none;color:#bdbab3;font-weight:500;font-size:13px;padding:0 12px;min-height:32px;border-radius:3px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:#1d1d1b}
+
+/* üst */
+.top{border-bottom:1px solid var(--line);background:#fff}
+.top .w{display:flex;align-items:center;gap:32px;min-height:80px}
+.logo{margin-right:auto;text-decoration:none;color:var(--ink);line-height:1.2}
+.logo b{display:block;font:500 23px Newsreader,Georgia,serif;letter-spacing:-.01em}
+.logo span{font-size:13px;color:var(--mute)}
+.top nav{display:flex;gap:28px}
+.top nav a{color:var(--ink);text-decoration:none;font-size:15px}
+.top nav a:hover{color:var(--b)}
+.top .tel{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.top .btn{min-height:44px;padding:0 20px;font-size:15px}
+
+/* hero */
+.hero{padding-block:clamp(40px,5vw,72px)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,5vw,80px);align-items:center}
+.hero h1{font-size:clamp(42px,5.4vw,70px);line-height:1.04}
+.hero .lead{font-size:19px}
+.hero .ctas{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-top:34px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:48px;border-top:1px solid var(--line)}
+.facts div{padding:18px 16px 0 0}
+.facts div+div{padding-left:16px;border-left:1px solid var(--line)}
+.facts b{display:block;font:400 26px Newsreader,Georgia,serif}
+.facts span{font-size:14px;color:var(--mute)}
+.hero .ph{aspect-ratio:5/4;border-radius:2px}
+
+/* konu seçimi */
+.pick h2{max-width:16em}
+.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:40px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.tp{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;text-align:left;background:#fff;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 26px 28px;min-height:118px;cursor:pointer;position:relative;transition:background .15s}
+.tp:hover{background:var(--bg2)}
+.tp b{display:block;font:400 23px/1.2 Newsreader,Georgia,serif}
+.tp small{display:block;font-size:14px;color:var(--mute);margin-top:6px}
+.tp i{font-style:normal;color:var(--mute);font-size:20px;line-height:1;transition:transform .15s}
+.tp:hover i{transform:translateX(3px);color:var(--b)}
+.tp[aria-pressed=true]{background:var(--bt)}
+.tp[aria-pressed=true]:before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:3px;background:var(--b)}
+.tp[aria-pressed=true] i{color:var(--b)}
+
+/* yolculuk çubuğu */
+.jbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.jbar .w{display:flex;align-items:center;gap:24px;min-height:58px}
+.jbar .you{font-size:14px;color:var(--mute);white-space:nowrap}
+.jbar .you b{color:var(--ink);font-weight:600}
+.jsteps{display:flex;gap:28px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.jsteps::-webkit-scrollbar{display:none}
+.jsteps a{flex:none;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--mute);font-size:15px;min-height:58px;border-bottom:2px solid transparent}
+.jsteps a i{font-style:normal;font-size:13px}
+.jsteps a.on{color:var(--ink);border-bottom-color:var(--b)}
+.jsteps a.done{color:var(--ink)}
+
+/* konu detayı */
+.und .w{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.und .ph{aspect-ratio:4/5;position:sticky;top:90px}
+.und h2{max-width:14em}
+.und .lead{color:var(--ink);opacity:.85}
+.ask{margin-top:40px;font-weight:600;font-size:16px}
+.signs{list-style:none;padding:0;margin:14px 0 0;border-top:1px solid var(--line)}
+.signs label{display:flex;gap:14px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line);cursor:pointer;font-size:16.5px}
+.signs input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;min-height:0;padding:0;border:1.5px solid #a9a59d;border-radius:2px;margin:0;display:grid;place-items:center;cursor:pointer}
+.signs input:checked{background:var(--b);border-color:var(--b)}
+.signs input:checked:after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.fb{margin-top:24px;padding:18px 20px;border-left:3px solid var(--b);background:var(--bg2)}
+.fb small{display:block;color:var(--mute);font-size:13px;margin-top:6px}
+
+/* süreç */
+.road{list-style:none;padding:0;margin:52px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.road li{padding:26px 28px 6px 0}
+.road li+li{padding-left:28px;border-left:1px solid var(--line)}
+.road .n{font-size:14px;color:var(--mute)}
+.road h3{margin-top:10px}
+.road p{color:var(--mute);margin-top:10px}
+.road small{display:block;margin-top:16px;font-size:14px;font-weight:600;color:var(--b)}
+.dur{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.dur span{font-size:14px;color:var(--mute)}
+.dur b{font:400 24px Newsreader,Georgia,serif}
+
+/* plan */
+.plan .hd{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.mode{display:inline-flex;border:1px solid var(--line);border-radius:3px}
+.mode button{border:0;background:#fff;padding:0 22px;min-height:46px;font-weight:500;cursor:pointer;color:var(--mute)}
+.mode button+button{border-left:1px solid var(--line)}
+.mode button[aria-pressed=true]{background:var(--ink);color:#fff}
+.pks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:44px;border:1px solid var(--line)}
+.pk{padding:32px 30px;display:flex;flex-direction:column;position:relative;background:#fff}
+.pk+.pk{border-left:1px solid var(--line)}
+.pk.rec{background:var(--bt)}
+.pk.rec:before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:3px;background:var(--b)}
+.pk .tag{font-size:13px;font-weight:600;color:var(--b);min-height:20px;margin-bottom:10px}
+.pk .for{color:var(--mute);font-size:15px;margin-top:8px;min-height:3.2em}
+.pk .amt{font:400 44px/1 Newsreader,Georgia,serif;margin-top:26px;letter-spacing:-.02em}
+.pk .per{color:var(--mute);font-size:14px;margin-top:8px}
+.pk ul{list-style:none;padding:0;margin:24px 0 30px;border-top:1px solid var(--line)}
+.pk li{padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.pk .btn{margin-top:auto}
+.pk.sel .btn{background:var(--ink);border-color:var(--ink);color:#fff}
+.gift{margin-top:18px;font-size:15px;color:var(--mute)}
+
+/* takvim */
+.cal{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);margin-top:44px;border:1px solid var(--line);background:#fff}
+.sum{padding:32px 30px;border-right:1px solid var(--line);background:var(--bg2)}
+.sum dl{margin:22px 0 0}
+.sum dl div{display:flex;justify-content:space-between;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.sum dt{color:var(--mute);font-size:15px}
+.sum dd{margin:0;font-weight:600;text-align:right}
+.sum dd.em{color:var(--b)}
+.sum .small{margin-top:18px}
+.box{padding:30px clamp(18px,3vw,36px) 34px}
+.box .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.arr{display:flex;gap:6px}
+.arr button{width:44px;height:44px;border-radius:3px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:18px}
+.days{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:20px;border:1px solid var(--line);scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:0 0 82px;scroll-snap-align:start;border:0;border-right:1px solid var(--line);background:#fff;padding:12px 4px;text-align:center;cursor:pointer;display:grid;gap:1px}
+.day span{font-size:13px;color:var(--mute)}
+.day b{font:400 26px/1.15 Newsreader,Georgia,serif}
+.day small{font-size:12px;color:var(--b);font-weight:600}
+.day[aria-pressed=true]{background:var(--b);color:#fff}
+.day[aria-pressed=true] span,.day[aria-pressed=true] small{color:#fff}
+.day:disabled{cursor:default;background:var(--bg2)}
+.day:disabled b,.day:disabled small{color:#aaa69f}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:20px}
+.slot{min-height:46px;border-radius:3px;border:1px solid var(--line);background:#fff;font-weight:500;font-size:15px;cursor:pointer}
+.slot:hover:not(:disabled){border-color:var(--b);color:var(--b)}
+.slot[aria-pressed=true]{background:var(--b);border-color:var(--b);color:#fff}
+.slot:disabled{background:var(--bg2);color:#b2aea6;text-decoration:line-through;cursor:default;border-color:var(--bg2)}
+.legend{display:flex;gap:20px;margin-top:14px;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.who{display:none;margin-top:28px;padding-top:26px;border-top:1px solid var(--line);gap:12px}
+.who.on{display:grid}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fl{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+input,textarea{font:16px "Instrument Sans",sans-serif;color:var(--ink);background:#fff;border:1px solid #cfcbc3;border-radius:3px;min-height:50px;padding:0 14px;width:100%}
+textarea{min-height:88px;padding:12px 14px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--b);outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--b) 15%,transparent)}
+.err{color:#b3261e;font-size:14px;min-height:1.2em}
+.who .btn{justify-self:start}
+.ok{display:none;padding:12px 0}
+.ok.on{display:block}
+.ok h3{font-size:32px}
+.ok p{color:var(--mute);margin:12px 0 24px;max-width:32em}
+
+/* uzman, ofis, ücret */
+.pro .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.pro .ph{aspect-ratio:4/3}
+.pro .cap{font-size:13px;color:var(--mute);margin-top:10px}
+.pro h3{font-size:30px;margin-top:6px}
+.pro .ttl{color:var(--mute);margin-top:6px}
+.about{font-size:18px;margin-top:22px}
+.edu{list-style:none;padding:0;margin:26px 0 0;border-top:1px solid var(--line)}
+.edu li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.edu li span{color:var(--mute)}
+.gal{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;margin-top:40px}
+.gal .ph{aspect-ratio:4/3}
+.gal .ph:first-child{grid-row:span 2;aspect-ratio:auto}
+.gal p{grid-column:2/-1;align-self:end}
+.prices{list-style:none;padding:0;margin:30px 0 0;border-top:1px solid var(--ink)}
+.prices li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.prices li b{font:400 22px Newsreader,Georgia,serif;grid-row:span 2;align-self:center}
+.prices li span{font-weight:600}
+.prices li small{color:var(--mute);font-size:14px}
+.price-w{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px)}
+
+/* sss, konum */
+.qa{margin-top:0;border-top:1px solid var(--line)}
+.qa details{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:22px 0;font:400 22px/1.3 Newsreader,Georgia,serif}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary:after{content:"+";font-family:"Instrument Sans",sans-serif;color:var(--mute);font-size:22px;line-height:1.2;transition:transform .2s}
+.qa details[open] summary:after{transform:rotate(45deg)}
+.qa p{color:var(--mute);padding-bottom:22px;max-width:44em}
+.faqw{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px)}
+.loc .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:40px;border-top:1px solid var(--ink)}
+.loc .grid>div{padding:24px 28px 0 0}
+.loc .grid>div+div{padding-left:28px;border-left:1px solid var(--line)}
+.loc h3{font:600 14px "Instrument Sans",sans-serif;color:var(--mute);letter-spacing:0;margin-bottom:12px}
+.loc p{font-size:18px;white-space:pre-line}
+.loc a.arrow{display:inline-block;margin-top:16px}
+.loc table{width:100%;border-collapse:collapse;font-size:15px}
+.loc td{padding:4px 0}
+.loc td:last-child{text-align:right}
+.loc tr.now td{color:var(--b);font-weight:600}
+
+footer{background:#1d1d1b;color:#a9a59d;font-size:14px;padding-block:44px 40px}
+footer .warn{color:#fff;border-left:3px solid #fff;padding-left:14px;margin-bottom:20px;font-size:15px}
+footer p+p{margin-top:6px}
+footer .bt{margin-top:28px;padding-top:20px;border-top:1px solid #3a3a37;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mbar{display:none}
+
+@media(max-width:960px){
+ html{scroll-padding-top:64px}
+ .top nav,.top .tel{display:none}
+ .hero .w,.und .w,.pro .w,.price-w,.faqw{grid-template-columns:minmax(0,1fr)}
+ .hero .ph{order:-1;aspect-ratio:16/10}
+ .topics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .und .ph{position:static;aspect-ratio:16/10}
+ .jbar .you{display:none}
+ .jsteps{margin-left:0;gap:22px}
+ .road,.pks,.loc .grid{grid-template-columns:minmax(0,1fr)}
+ .road li,.road li+li{padding:22px 0;border-left:0;border-bottom:1px solid var(--line)}
+ .pk+.pk{border-left:0;border-top:1px solid var(--line)}
+ .pk.rec{order:-1}
+ .pk .for{min-height:0}
+ .cal{grid-template-columns:minmax(0,1fr)}
+ .sum{border-right:0;border-bottom:1px solid var(--line)}
+ .loc .grid>div,.loc .grid>div+div{padding:22px 0;border-left:0;border-bottom:1px solid var(--line)}
+ .gal{grid-template-columns:1fr 1fr}
+ .gal .ph:first-child{grid-column:1/-1;grid-row:auto;aspect-ratio:16/10}
+ .gal p{grid-column:1/-1}
+ .mbar{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line)}
+ .mbar a{min-height:48px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;border:1px solid var(--line);color:var(--ink);text-decoration:none}
+ .mbar a.go{background:var(--b);border-color:var(--b);color:#fff}
+ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:600px){.topics{grid-template-columns:minmax(0,1fr)}.tp{min-height:0;padding:20px 18px}.facts b{font-size:21px}.two{grid-template-columns:minmax(0,1fr)}.mode{width:100%}.mode button{flex:1;padding:0 8px}.top .btn{display:none}.jsteps a span{display:none}.jsteps a.on span{display:inline}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="demo"><div class="w"><span>Demo şablon · Sektör:</span><div class="seg" id="seg" role="group" aria-label="Sektör seç"></div></div></div>
+
+<header class="top">
+ <div class="w">
+  <a class="logo" href="#ust"><b id="brand"></b><span id="role"></span></a>
+  <nav>
+   <a href="#konular">Konular</a>
+   <a href="#uzman">Hakkımda</a>
+   <a href="#ucret">Ücretler</a>
+   <a href="#sss">Sorular</a>
+   <a href="#konum">İletişim</a>
+  </nav>
+  <a class="tel" id="tel1" href="#"></a>
+  <a class="btn" href="#saat">Randevu al</a>
+ </div>
+</header>
+
+<main id="ust">
+<section class="hero">
+ <div class="w">
+  <div>
+   <span class="lbl" id="hl"></span>
+   <h1 id="h1"></h1>
+   <p class="lead" id="hs"></p>
+   <div class="ctas"><a class="btn" href="#konular">Size uygun yolu bulun</a><a class="arrow" href="#saat">Doğrudan randevu al</a></div>
+   <div class="facts" id="facts"></div>
+  </div>
+  <div class="ph"><img id="hi" alt="" width="1400" height="933" fetchpriority="high"></div>
+ </div>
+</section>
+
+<section class="pick bg2" id="konular">
+ <div class="w">
+  <span class="lbl">Başlangıç</span>
+  <h2 id="q"></h2>
+  <p class="lead" id="ql"></p>
+  <div class="topics" id="tps" role="group" aria-label="Konunuzu seçin"></div>
+ </div>
+</section>
+
+<div class="jbar">
+ <div class="w">
+  <p class="you">Seçtiğiniz konu: <b id="jc"></b></p>
+  <nav class="jsteps" id="jsteps" aria-label="Yolculuk adımları">
+   <a href="#anla"><i>1</i><span>Konu</span></a>
+   <a href="#yontem"><i>2</i><span>Süreç</span></a>
+   <a href="#plan"><i>3</i><span>Plan</span></a>
+   <a href="#saat"><i>4</i><span>Randevu</span></a>
+  </nav>
+ </div>
+</div>
+
+<section class="und" id="anla">
+ <div class="w">
+  <div class="ph"><img id="ci" alt="" width="1120" height="1400" loading="lazy"></div>
+  <div>
+   <span class="lbl" id="ut"></span>
+   <h2 id="uh"></h2>
+   <p class="lead" id="ui"></p>
+   <p class="ask">Aşağıdakilerden hangileri size tanıdık geliyor?</p>
+   <ul class="signs" id="signs"></ul>
+   <div class="fb" role="status"><p id="fb"></p><small>Bu liste tanı amacı taşımaz; ilk görüşmede birlikte değerlendirilir.</small></div>
+  </div>
+ </div>
+</section>
+
+<section class="bg2" id="yontem">
+ <div class="w">
+  <span class="lbl">Süreç</span>
+  <h2>Birlikte nasıl çalışırız</h2>
+  <p class="lead" id="yl"></p>
+  <ol class="road" id="road"></ol>
+  <p class="dur"><span>Ortalama süre</span><b id="dur"></b></p>
+ </div>
+</section>
+
+<section class="plan" id="plan">
+ <div class="w">
+  <div class="hd">
+   <div><span class="lbl">Plan</span><h2>Başlangıç seçenekleri</h2><p class="lead" id="pl"></p></div>
+   <div class="mode" id="mode" role="group" aria-label="Görüşme şekli"></div>
+  </div>
+  <div class="pks" id="pks"></div>
+  <p class="gift" id="gift"></p>
+ </div>
+</section>
+
+<section class="bg2" id="saat">
+ <div class="w">
+  <span class="lbl">Randevu</span>
+  <h2>Gün ve saat seçin</h2>
+  <p class="lead">Takvimdeki boş saatler günceldir. Talebinizi aldıktan sonra sizi arayarak randevunuzu onaylarız.</p>
+  <div class="cal">
+   <aside class="sum" aria-label="Randevu özeti">
+    <h3>Randevu özeti</h3>
+    <dl>
+     <div><dt>Konu</dt><dd id="sc"></dd></div>
+     <div><dt>Başlangıç</dt><dd id="sp"></dd></div>
+     <div><dt>Görüşme</dt><dd id="sm"></dd></div>
+     <div><dt>Gün ve saat</dt><dd id="ss" class="em"></dd></div>
+     <div><dt>Ücret</dt><dd id="sf"></dd></div>
+    </dl>
+    <p class="small">Ödeme görüşmede alınır. Randevudan 24 saat öncesine kadar ücretsiz iptal edebilirsiniz.</p>
+   </aside>
+   <div class="box">
+    <div id="pick">
+     <div class="row"><h3 id="mon"></h3><div class="arr"><button type="button" id="dl" aria-label="Önceki günler">‹</button><button type="button" id="dr" aria-label="Sonraki günler">›</button></div></div>
+     <div class="days" id="days" role="group" aria-label="Gün seçin"></div>
+     <div class="slots" id="slots" role="group" aria-label="Saat seçin"></div>
+     <p class="legend"><span>Üstü çizili saatler dolu</span><span id="len"></span></p>
+     <form class="who" id="who" novalidate>
+      <div class="two">
+       <label class="fl">Ad soyad<input id="ad" autocomplete="name"></label>
+       <label class="fl">Telefon<input id="tl" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx"></label>
+      </div>
+      <label class="fl"><span id="ntl"></span><textarea id="nt"></textarea></label>
+      <p class="err" id="er" role="alert"></p>
+      <button class="btn" type="submit">Randevu talebini gönder</button>
+      <p class="small">Bilgileriniz yalnızca randevunuz için kullanılır ve üçüncü kişilerle paylaşılmaz.</p>
+     </form>
+    </div>
+    <div class="ok" id="ok" role="status">
+     <span class="lbl">Talebiniz alındı</span>
+     <h3 id="okh"></h3>
+     <p id="okp"></p>
+     <button class="btn o" type="button" id="again">Başka bir saat seç</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="pro" id="uzman">
+ <div class="w">
+  <div><div class="ph"><img id="ri" alt="" width="1400" height="933" loading="lazy"></div><p class="cap" id="rc"></p></div>
+  <div>
+   <span class="lbl">Hakkımda</span>
+   <h3 id="pn"></h3>
+   <p class="ttl" id="pt"></p>
+   <p class="about" id="pa"></p>
+   <ul class="edu" id="edu"></ul>
+   <p class="small" style="margin-top:14px">Örnek profil. Gerçek sitede uzmanın fotoğrafı, diploma ve sertifika bilgileri yer alır.</p>
+  </div>
+ </div>
+ <div class="w"><div class="gal" id="gal"></div></div>
+</section>
+
+<section class="bg2" id="ucret">
+ <div class="w price-w">
+  <div><span class="lbl">Ücretler</span><h2>Şeffaf ücretlendirme</h2><p class="lead">Tüm ücretler KDV dahildir. Paketler ve ödeme seçenekleri için bizi arayabilirsiniz.</p></div>
+  <ul class="prices" id="prices"></ul>
+ </div>
+</section>
+
+<section id="sss">
+ <div class="w faqw">
+  <div><span class="lbl">Sorular</span><h2>Sık sorulan sorular</h2></div>
+  <div class="qa" id="qa"></div>
+ </div>
+</section>
+
+<section class="loc bg2" id="konum">
+ <div class="w">
+  <span class="lbl">İletişim</span>
+  <h2 id="lh"></h2>
+  <p class="lead" id="ll"></p>
+  <div class="grid">
+   <div><h3>Adres</h3><p id="addr"></p><a class="arrow" id="map" href="#">Yol tarifi al</a></div>
+   <div><h3>Telefon ve WhatsApp</h3><p id="tel2"></p><a class="arrow" id="wa1" href="#">WhatsApp'tan yazın</a></div>
+   <div><h3>Çalışma saatleri</h3><table aria-label="Çalışma saatleri"><tbody id="hrs"></tbody></table></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="w">
+  <div id="fn"></div>
+  <div class="bt"><span id="fcp"></span><span>Fotoğraflar: Unsplash</span></div>
+ </div>
+</footer>
+
+<nav class="mbar" aria-label="Hızlı iletişim">
+ <a id="mt" href="#">Ara</a>
+ <a id="mw" href="#">WhatsApp</a>
+ <a class="go" href="#saat">Randevu al</a>
+</nav>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+
+/* =====================================================================
+   SEKTÖR İÇERİKLERİ — yeni müşteri için yalnızca bu bloğu düzenleyin.
+   Fotoğraflar img/ klasöründe. c (konu) dizisi:
+   [id, kısa başlık, konu adı, başlık, giriş, belirtiler[], süreç[[adım, açıklama, zaman]], ortalama süre, önerilen paket sırası, fotoğraf, fotoğraf açıklaması]
+   ===================================================================== */
+const S={
+psikolog:{
+ label:'Psikolog',brand:'Elif Kaya',role:'Uzman Klinik Psikolog',
+ b:'#1f4e5a',bt:'#eaf1f2',
+ tel:'0216 555 08 31',wa:'902165550831',dist:'Kadıköy, İstanbul',
+ hero:{l:'Uzm. Klinik Psk. Elif Kaya',h:"Kadıköy'de yetişkin ve ergen terapisi",s:'Kaygı, ilişki sorunları ve zorlayıcı yaşam dönemleri için bilişsel davranışçı terapi. Yüz yüze ya da online, 50 dakikalık seanslar.',img:'p1',alt:'Terapi odasında karşılıklı oturmuş terapist ve danışan',facts:[['Moda','Kadıköy’de ofis'],['50 dk','seans süresi'],['Online','Türkiye geneli']]},
+ q:'Hangi konuda destek arıyorsunuz?',ql:'Size en yakın konuyu seçin. Sayfa, o konuda nasıl çalıştığımızı ve size uygun başlangıcı gösterecek.',
+ fb:['Seçtiğiniz maddeler pek çok kişinin yaşadığı deneyimlerdir. İlk görüşmede birlikte ele alabiliriz.','Bu deneyimler günlük yaşamınızı etkiliyor olabilir. Profesyonel destek almak için uygun bir zaman.','Size uyan maddeleri işaretleyebilirsiniz.'],
+ yl:'Terapi süreci, ilk görüşmede birlikte belirlediğimiz hedeflere göre şekillenir. Aşağıdaki çerçeve seçtiğiniz konu için genel bir yol haritasıdır.',
+ c:[
+  ['kaygi','Kaygı ve stres','Kaygı ve stres','Kaygı ve stres için terapi','Kaygı, bizi tehlikeye hazırlayan doğal bir tepkidir; ancak sık ve yoğun yaşandığında günlük hayatı kısıtlar. Kaygı bozuklukları, terapiyle en iyi sonuç alınan alanlardan biridir.',['Kötü bir şey olacakmış gibi hissediyorum','Uykuya dalmakta zorlanıyorum','Kalp çarpıntısı ve nefes darlığı yaşıyorum','Odaklanmakta güçlük çekiyorum','Aynı düşünceler zihnimde dönüp duruyor'],[['Değerlendirme','Kaygının ne zaman, hangi durumlarda ortaya çıktığını birlikte haritalarız.','1. seans'],['Beceri kazanımı','Nefes, dikkat ve düşünce kayıtlarıyla kaygıyı yönetmeyi öğrenirsiniz.','2.–6. seans'],['Kalıcılık','Kaçındığınız durumlara kademeli olarak döner, kazanımları pekiştiririz.','7.–12. seans']],'8–12 seans',1,'p4','Defter ve kahve fincanının yanında not alan bir el'],
+  ['iliski','İlişki sorunları','İlişkiler','İlişki sorunları için terapi','İlişkilerdeki sorunlar çoğu zaman kişilerden değil, aradaki iletişim döngüsünden kaynaklanır. Bu döngüyü fark etmek, değiştirmenin ilk adımıdır.',['Aynı konularda sık tartışıyoruz','Kendimi anlaşılmamış hissediyorum','Güven sorunu yaşıyoruz','Ayrılığı düşünüyorum ama emin değilim','Yakın ilişki kurmakta zorlanıyorum'],[['Döngüyü tanımak','Tartışmaların nasıl başlayıp büyüdüğünü birlikte çıkarırız.','1.–2. seans'],['Yeni iletişim','İhtiyaçları suçlamadan ifade etmeyi ve dinlemeyi çalışırız.','3.–8. seans'],['Kalıcı düzen','Zor anlar için ortak bir plan oluştururuz.','9. seans ve sonrası']],'8–10 seans',1,'p3','Masa üzerinde birbirini tutan eller'],
+  ['depresyon','Keyifsizlik ve isteksizlik','Depresif duygu durum','Depresif duygu durumu için terapi','Eskiden keyif aldığınız şeylere ilginin azalması, sürekli yorgunluk ve isteksizlik; destekle değişebilen durumlardır. Gerektiğinde psikiyatri ile birlikte çalışırız.',['Sabahları kalkmakta zorlanıyorum','Sevdiğim şeylerden keyif alamıyorum','Kendimi değersiz hissediyorum','İştahım ve uykum değişti','İnsanlardan uzaklaşıyorum'],[['Değerlendirme','Duygu durumunuzu değerlendirir, gerekirse psikiyatri desteğini planlarız.','1. seans'],['Aktivasyon','Küçük ve anlamlı etkinliklerle günlük ritmi yeniden kurarız.','2.–6. seans'],['Düşünce kalıpları','Kendinize yönelik katı düşünceleri fark edip esnetiriz.','7.–14. seans']],'12–16 seans',2,'p5','Pencere kenarında boş bir koltuk'],
+  ['yas','Yas ve kayıp','Yas ve kayıp','Yas sürecinde terapi','Yasın doğru bir yolu ya da süresi yoktur. Terapi, kaybı unutmak için değil, onunla birlikte yaşamayı öğrenmek için güvenli bir alan sağlar.',['Kaybı kabullenmekte zorlanıyorum','Suçluluk ya da öfke hissediyorum','Günlük işlerime dönemiyorum','Konuşabileceğim kimse yok gibi','Aylar geçti ama acı azalmadı'],[['Anlatmak','Kaybınızı ve hissettiklerinizi kendi hızınızda anlatırsınız.','1.–3. seans'],['Anlamlandırmak','Suçluluk, öfke ve özlem duygularıyla çalışırız.','4.–8. seans'],['Yeniden bağlanmak','Günlük yaşamla ve çevrenizle bağınızı yeniden kurarız.','9. seans ve sonrası']],'8–12 seans',1,'p2','Koltuk üzerinde duran bir fincan'],
+  ['ergen','Ergen danışmanlığı','13–18 yaş','Ergenler için terapi','13–18 yaş arası gençlerle bireysel çalışıyor, belirli aralıklarla aileyle görüşüyoruz. Gencin mahremiyetine saygı duyarken aileye de yol gösteriyoruz.',['Okul başarısı düştü','Odasına kapanıyor, iletişim azaldı','Öfke patlamaları arttı','Ekran süresi kontrolden çıktı','Arkadaş ilişkilerinde sorun var'],[['Aile görüşmesi','İlk görüşmede ebeveynlerle süreci ve beklentileri konuşuruz.','1. görüşme'],['Bireysel seanslar','Gençle, gizliliğine saygı göstererek haftalık çalışırız.','Haftalık'],['Aile değerlendirmesi','Her dört seansta bir aileyle genel değerlendirme yaparız.','Aylık']],'3–6 ay',1,'p7','Terapi odasında görüşen iki kişi'],
+  ['emin','Henüz emin değilim','Ön görüşme','Önce tanışalım','Birçok kişi ilk görüşmeye ne yaşadığını tam adlandıramadan gelir. 15 dakikalık ücretsiz ön görüşmede sizi dinler, nasıl ilerleyebileceğimizi birlikte değerlendiririz.',['Son zamanlarda kendimi iyi hissetmiyorum','Biriyle konuşmaya ihtiyacım var','Hayatımda bir şeyleri değiştirmek istiyorum','Daha önce terapi almadım','Nereden başlayacağımı bilmiyorum'],[['Ön görüşme','15 dakikalık ücretsiz görüşme, telefonda ya da online.','Ücretsiz'],['İlk seans','Yaşadıklarınızı ve hedeflerinizi konuşuruz.','50 dakika'],['Karar','Devam edip etmemeye siz karar verirsiniz.','Taahhüt yok']],'İlk adım ücretsiz ön görüşme',0,'p8','Oturma odasında kanepe ve bitkiler']
+ ],
+ pk:{modes:[['Yüz yüze',1],['Online',.88]],unit:'seans',len:'Seans süresi 50 dakika',gift:'İlk 15 dakikalık ön görüşme tüm seçeneklerde ücretsizdir.',lead:'Seçtiğiniz konu için önerilen başlangıç işaretlidir.',
+  list:[['Tek seans','Tanışmak veya tek bir konuyu ele almak için.',1,2500,['İstediğiniz zaman planlanır','İlk seansta hedefler belirlenir']],
+        ['4 seans','Haftalık, düzenli ilerlemek için.',4,9000,['Tek seansa göre %10 avantaj','Her hafta sabit gün ve saat']],
+        ['8 seans','Yapılandırılmış ve kalıcı bir süreç için.',8,17000,['Tek seansa göre %15 avantaj','4. seansta ara değerlendirme']]]},
+ pro:{name:'Uzm. Klinik Psk. Elif Kaya',title:'Yetişkin ve ergen terapisi',about:'Yetişkinler ve ergenlerle kaygı, ilişki sorunları ve yaşam geçişleri üzerine çalışıyorum. Bilişsel davranışçı terapi ve şema terapi yaklaşımlarını kullanıyor, her danışanla ortak hedefler belirleyerek ilerliyorum.',
+  edu:[['Lisans','Psikoloji'],['Yüksek lisans','Klinik psikoloji'],['Terapi eğitimi','Bilişsel davranışçı terapi'],['Terapi eğitimi','Şema terapi']],
+  img:'p5',alt:'Muayenehanede pencere kenarında koltuk',cap:'Kadıköy, Moda’daki görüşme odası',gal:[['p2','Koltuk ve fincan'],['p8','Bekleme alanı'],['p4','Çalışma masası']],galt:'Sakin, gün ışığı alan ve ses yalıtımlı bir görüşme odası.'},
+ prices:[['Ön görüşme','15 dakika, telefonda veya online',0],['Bireysel terapi','50 dakika, yüz yüze',2500],['Online terapi','50 dakika, görüntülü',2200],['Çift terapisi','75 dakika',3200],['Ergen danışmanlığı','50 dakika, aile görüşmesi dahil',2500]],
+ faq:[['Psikolog ile psikiyatrist arasındaki fark nedir?','Psikiyatrist tıp doktorudur ve ilaç tedavisi uygulayabilir. Psikolog terapi yöntemleriyle çalışır, ilaç yazmaz. Gerektiğinde iki uzman birlikte çalışır.'],['Online terapi yüz yüze kadar etkili midir?','Pek çok konu için evet. Sessiz ve rahat konuşabileceğiniz bir ortam ile iyi bir internet bağlantısı yeterlidir.'],['Görüşmelerde konuştuklarım gizli kalır mı?','Evet. Gizlilik meslek etiğinin temelidir. Yalnızca sizin ya da bir başkasının hayatının tehlikede olduğu durumlar yasal istisnadır.'],['Randevumu iptal edebilir miyim?','Seanstan 24 saat öncesine kadar ücretsiz iptal veya erteleme yapabilirsiniz.']],
+ loc:{h:"Kadıköy, Moda",l:'Yüz yüze görüşmeler Moda’daki ofiste yapılır. Şehir dışındaki danışanlarla online görüşüyoruz.',addr:'Örnek Sok. No: 8, Daire 3\nCaferağa Mah., Kadıköy / İstanbul',map:'Caferağa Kadıköy İstanbul'},
+ hours:[['10:00','20:00'],['10:00','20:00'],['10:00','20:00'],['10:00','20:00'],['10:00','20:00'],['10:00','16:00'],null],
+ note:['Eklemek istediğiniz bir not (isteğe bağlı)','Paylaşmak istemezseniz boş bırakabilirsiniz'],
+ foot:['Bu site tıbbi tanı veya tedavi yerine geçmez.'],warn:"Kendinize ya da bir başkasına zarar verme düşünceniz varsa hemen 112 Acil Çağrı Merkezi'ni arayın."
+},
+diyetisyen:{
+ label:'Diyetisyen',brand:'Selin Arslan',role:'Diyetisyen',
+ b:'#4a5a2a',bt:'#f0f2e8',
+ tel:'0216 555 04 62',wa:'902165550462',dist:'Ataşehir, İstanbul',
+ hero:{l:'Dyt. Selin Arslan',h:'Kişiye özel beslenme danışmanlığı',s:'Kilo yönetimi, insülin direnci ve sporcu beslenmesinde; tahlillerinize ve yaşam düzeninize göre hazırlanan, sürdürülebilir beslenme planları.',img:'d4',alt:'Ahşap masa üzerinde sebze, avokado ve yumurtalı bir tabak',facts:[['45 dk','ilk görüşme'],['Haftalık','ölçüm ve takip'],['Online','Türkiye geneli']]},
+ q:'Hangi hedefle başvuruyorsunuz?',ql:'Size en yakın hedefi seçin. Sayfa, bu hedefte nasıl çalıştığımızı ve size uygun programı gösterecek.',
+ fb:['Seçtiğiniz maddeler oldukça yaygındır ve beslenme düzeniyle değişebilir.','Bu durumlar enerjinizi ve sağlığınızı etkiliyor olabilir. Kişisel bir planla başlamak için uygun bir zaman.','Size uyan maddeleri işaretleyebilirsiniz.'],
+ yl:'Hazır liste kullanmıyoruz. Plan; damak tadınıza, çalışma saatlerinize ve tahlil sonuçlarınıza göre yazılır.',
+ c:[
+  ['kilo','Kilo vermek','Kilo yönetimi','Kalıcı kilo yönetimi','Hızlı diyetler kısa sürede sonuç verse de kilolar çoğunlukla geri gelir. Sevdiğiniz yiyeceklerden vazgeçmeden, yavaş ve kalıcı ilerleyen bir plan hazırlıyoruz.',['Pek çok diyet denedim, kilolar geri geldi','Akşamları kontrolsüz yiyorum','Öğün atlıyorum','Tatlı isteğim çok yoğun','Hareket etmeye vaktim yok'],[['Analiz','Vücut analizi, yeme alışkanlıkları ve varsa tahlil sonuçları incelenir.','1. hafta'],['Kişisel plan','Sevdiğiniz yiyeceklerle, saatlerinize uygun öğün düzeni.','1.–8. hafta'],['Koruma','Ulaştığınız kiloyu korumayı öğrendiğiniz dönem.','9.–12. hafta']],'Haftada 0,5–1 kg',1,'d8','Tartı üzerinde duran çıplak ayaklar'],
+  ['insulin','İnsülin direnci','İnsülin direnci','İnsülin direncinde beslenme','Sık acıkma, tatlı isteği ve yemek sonrası yorgunluk kan şekerindeki dalgalanmayla ilişkili olabilir. Dengeli öğün düzeni bu dalgalanmayı belirgin biçimde azaltır.',['Yemekten sonra uykum geliyor','Tatlı isteğim çok yoğun','Karın bölgemde yağlanma var','Sık sık acıkıyorum','Hekimim insülin direnci tanısı koydu'],[['Tahlil incelemesi','Açlık kan şekeri, insülin ve HbA1c değerleri değerlendirilir.','1. görüşme'],['Dengeli öğün','Protein, lif ve karbonhidrat dengesi kurulur.','1.–6. hafta'],['Kontrol','Üçüncü ayda değerlerdeki değişim birlikte değerlendirilir.','12. hafta']],'İlk değişimler 4–6 hafta',1,'d1','Sebze, nohut ve avokadolu bir kâse'],
+  ['spor','Sporcu beslenmesi','Performans','Sporcu beslenmesi','Ne yediğiniz kadar ne zaman yediğiniz de önemlidir. Antrenman programınıza göre enerji, toparlanma ve kas gelişimini destekleyen bir plan hazırlıyoruz.',['Antrenmanda çabuk yoruluyorum','Kas kazanmakta zorlanıyorum','Toparlanmam uzun sürüyor','Takviye kullanmalı mıyım bilmiyorum','Bir yarışa hazırlanıyorum'],[['Enerji ihtiyacı','Antrenman yükünüze göre günlük ihtiyaç hesaplanır.','1. görüşme'],['Zamanlama','Antrenman öncesi ve sonrası için öğün planı.','1.–4. hafta'],['Dönemleme','Sezon, yarış ve dinlenme dönemine göre güncelleme.','Sezon boyunca']],'Sezon boyunca güncellenir',1,'d7','Somon, brokoli ve kinoalı bir tabak'],
+  ['gebelik','Gebelik ve emzirme','Anne beslenmesi','Gebelik ve emzirme döneminde beslenme','Gebelik ve emzirme döneminde ihtiyaçlar değişir. Hekiminizin takibiyle uyumlu, güvenli ve dengeli bir beslenme planı hazırlıyoruz.',['Ne kadar kilo almam gerektiğini bilmiyorum','Bulantı nedeniyle yemek yiyemiyorum','Gebelik diyabeti riskim var','Süt verimimi artırmak istiyorum','Doğum sonrası kilolarımı vermek istiyorum'],[['Değerlendirme','Gebelik haftası, tahliller ve hekim önerileri incelenir.','1. görüşme'],['Döneme uygun plan','Her trimestere uygun, besin öğesi dengeli plan.','Gebelik boyunca'],['Doğum sonrası','Emzirmeyi destekleyen, kademeli kilo kaybı.','Doğumdan sonra']],'Gebelik boyunca aylık kontrol',2,'d6','Meyve, yulaf ve yoğurttan oluşan kahvaltı'],
+  ['saglikli','Sağlıklı beslenme','Genel sağlık','Sağlıklı beslenme düzeni','Kilo hedefi olmasa da beslenme düzeni enerjinizi, uykunuzu ve odaklanmanızı etkiler. Yaşamınıza uyan küçük ve kalıcı değişikliklerle başlıyoruz.',['Gün içinde enerjim düşüyor','Hazır gıdaya çok yöneliyorum','Yeterince su içmiyorum','Ailem için sağlıklı bir menü istiyorum','Sindirim şikâyetlerim var'],[['Mevcut düzen','Üç günlük beslenme kaydınız birlikte incelenir.','1. görüşme'],['Küçük adımlar','Her hafta iki üç değişiklikle yeni alışkanlıklar.','1.–4. hafta'],['Bağımsızlık','Planı kendi başınıza sürdürebileceğiniz noktaya gelmek.','1. ay sonu']],'Genellikle 1 ay',0,'d3','Mutfak tezgâhında doğranmış sebzeler'],
+  ['emin','Henüz emin değilim','Ön görüşme','Önce tanışalım','15 dakikalık ücretsiz ön görüşmede hedefinizi dinler, size uygun yolu birlikte belirleriz. İlk görüşmedeki vücut analizi de ücretsizdir.',['Beslenmemde bir şeyler yolunda değil','Kilomdan memnun değilim','Tahlil sonuçlarım iyi çıkmadı','Daha önce diyetisyene gitmedim','Neyi nasıl yiyeceğimi bilmiyorum'],[['Ön görüşme','15 dakika, telefonda ya da online.','Ücretsiz'],['Vücut analizi','Yağ, kas ve su oranlarınız ölçülür.','Ücretsiz'],['Karar','Size uygun programı birlikte seçeriz.','Taahhüt yok']],'İlk adım ücretsiz ön görüşme',0,'d2','Diyetisyenin danışanına tabak modeli üzerinden anlatım yapması']
+ ],
+ pk:{modes:[['Yüz yüze',1],['Online',.9]],unit:'ay',len:'Görüşme süresi 45 dakika',gift:'İlk görüşmedeki vücut analizi tüm programlarda ücretsizdir.',lead:'Seçtiğiniz hedef için önerilen program işaretlidir.',
+  list:[['Başlangıç','Düzeni oturtmak ve denemek için.',1,4500,['Vücut analizi ve kişisel plan','İki takip görüşmesi']],
+        ['3 aylık program','Kilo vermek ve alışkanlık kazanmak için.',3,11500,['Haftalık ölçüm ve plan güncelleme','Hafta içi mesajla destek']],
+        ['6 aylık program','Hedefe ulaşıp kiloyu korumak için.',6,21000,['Kilo koruma dönemi dahil','Plana uygun tarif seçkisi']]]},
+ pro:{name:'Dyt. Selin Arslan',title:'Kilo yönetimi ve sporcu beslenmesi',about:'Kilo yönetimi, insülin direnci ve sporcu beslenmesi üzerine çalışıyorum. Yasak listeleri yerine, yaşamınıza uyan ve uzun süre sürdürebileceğiniz bir beslenme düzeni kurmayı hedefliyorum.',
+  edu:[['Lisans','Beslenme ve diyetetik'],['Yüksek lisans','Klinik beslenme'],['Sertifika','Sporcu beslenmesi'],['Sertifika','Çocuk ve ergen beslenmesi']],
+  img:'d2',alt:'Diyetisyenin danışanına tabak modeli üzerinden anlatım yapması',cap:'İlk görüşmede porsiyon ve tabak dengesi',gal:[['d1','Dengeli bir öğün'],['d3','Mutfakta hazırlık'],['d6','Kahvaltı önerisi']],galt:'Planlar, mutfağınızda gerçekten hazırlayabileceğiniz öğünlerle yazılır.'},
+ prices:[['Ön görüşme ve vücut analizi','15 dakika',0],['İlk görüşme','45 dakika, kişisel plan dahil',2000],['Takip görüşmesi','30 dakika, yüz yüze',1500],['Online takip','30 dakika, görüntülü',1350],['Sporcu programı','Aylık, antrenmana göre güncellenir',4500]],
+ faq:[['İlk görüşmede neler yapılıyor?','Yeme alışkanlıklarınızı ve hedefinizi konuşur, vücut analizi yaparız. Kişisel planınız iki gün içinde size iletilir.'],['Kan tahlili gerekli mi?','Zorunlu değildir ancak önerilir. Son üç ay içinde yapılmış tahlilleriniz varsa ilk görüşmeye getirin.'],['Online takip nasıl yürüyor?','Haftalık görüntülü görüşme yapıyoruz. Ölçümleri evdeki tartınızla alıyor, öğün fotoğraflarınızı bizimle paylaşıyorsunuz.'],['Program bittiğinde kilo geri gelir mi?','Programın son bölümü kiloyu korumaya ayrılır. Amaç bir diyeti bitirmek değil, yeni düzeni sürdürmektir.']],
+ loc:{h:'Ataşehir',l:'Metro istasyonuna beş dakika yürüme mesafesindeyiz. Şehir dışındaki danışanlarla online çalışıyoruz.',addr:'Örnek Cad. No: 21, Kat 4\nAtatürk Mah., Ataşehir / İstanbul',map:'Atatürk Mahallesi Ataşehir İstanbul'},
+ hours:[['09:00','19:00'],['09:00','19:00'],['09:00','19:00'],['09:00','19:00'],['09:00','19:00'],['10:00','15:00'],null],
+ note:['Boy, kilo ve hedefiniz (isteğe bağlı)','Örneğin 1,68 m, 78 kg, 8 kg vermek istiyorum'],
+ foot:['Kronik hastalığı, gebeliği veya düzenli ilaç kullanımı olanlar plan öncesinde hekimine danışmalıdır.'],warn:''
+},
+fizyoterapist:{
+ label:'Fizyoterapist',brand:'Hareket Fizyoterapi',role:'Fzt. Mert Yılmaz · Bakırköy',
+ b:'#1d3c6e',bt:'#ebeff6',
+ tel:'0212 555 09 74',wa:'902125550974',dist:'Bakırköy, İstanbul',
+ hero:{l:'Fzt. Mert Yılmaz',h:"Bakırköy'de birebir fizyoterapi",s:'Bel ve boyun ağrısı, spor yaralanmaları ve ameliyat sonrası süreçte; her seans 45–60 dakika, baştan sona aynı fizyoterapistle. Manuel terapi, egzersiz ve ameliyat sonrası rehabilitasyon; klinikte ya da evde.',img:'f1',alt:'Fizyoterapistin tedavi masasındaki hastanın dizini değerlendirmesi',facts:[['Birebir','her seans'],['45–60 dk','seans süresi'],['Evde','tedavi seçeneği']]},
+ q:'Hangi şikâyetle başvuruyorsunuz?',ql:'Şikâyetinizi seçin. Sayfa, tedavinin nasıl ilerleyeceğini ve yaklaşık kaç seans süreceğini gösterecek.',
+ fb:['Seçtiğiniz şikâyetler sık karşılaştığımız durumlardır ve çoğu fizyoterapiyle belirgin biçimde iyileşir.','Bu şikâyetler günlük yaşamınızı kısıtlıyor olabilir. Tedaviye erken başlamak iyileşmeyi hızlandırır.','Size uyan maddeleri işaretleyebilirsiniz.'],
+ yl:'Önce ağrının kaynağını buluyor, ardından hedefi ve süresi baştan belli bir planla ilerliyoruz.',
+ c:[
+  ['bel','Bel ağrısı','Bel ağrısı','Bel ağrısı ve bel fıtığı tedavisi','Bel ağrılarının büyük bölümü doğru egzersiz programı ve manuel terapiyle belirgin biçimde azalır. Önce ağrının kaynağını belirliyor, ardından hareketi yeniden kazandırıyoruz.',['Uzun süre oturunca ağrı artıyor','Ağrı bacağıma yayılıyor','Sabahları tutukluk oluyor','Eğilip kalkmakta zorlanıyorum','Bel fıtığı tanısı aldım'],[['Değerlendirme','Hareket, kuvvet ve nörolojik testler; varsa MR incelenir.','1. seans'],['Ağrı kontrolü','Manuel terapi ve ağrıyı azaltan egzersizler.','1.–4. seans'],['Güçlendirme','Gövde kaslarının güçlendirilmesi ve tekrarın önlenmesi.','5.–10. seans']],'8–12 seans',1,'f7','Fizyoterapistin hastanın sırtına manuel terapi uygulaması'],
+  ['boyun','Boyun ve omuz ağrısı','Boyun ağrısı','Boyun ve omuz ağrısı tedavisi','Uzun süre bilgisayar ve telefon kullanımı boyun ve omuz kaslarını yorar. Duruşunuzu, çalışma düzeninizi ve kas dengenizi birlikte düzeltiyoruz.',['Gün sonunda boynum kaskatı oluyor','Baş ağrısı eşlik ediyor','Kollarımda uyuşma oluyor','Başımı çevirmekte zorlanıyorum','Masa başında çalışıyorum'],[['Postür analizi','Duruşunuz ve çalışma ortamınız değerlendirilir.','1. seans'],['Gevşetme','Manuel terapi ve germe ile kas gerginliği azaltılır.','1.–4. seans'],['Duruş eğitimi','Ergonomi önerileri ve güçlendirme egzersizleri.','5.–8. seans']],'6–10 seans',1,'f2','Fizyoterapistin hastanın omzunu değerlendirmesi'],
+  ['spor','Spor yaralanması','Spor yaralanması','Spor yaralanmalarında rehabilitasyon','Burkulma, zorlanma veya bağ yaralanmalarından sonra erken dönüş yeni sakatlıklara yol açabilir. Testlerle ölçülen, aşamalı bir dönüş planı uyguluyoruz.',['Ayak bileğimi burktum','Diz bağımda sorun var','Kas zorlanması yaşadım','Ağrı nedeniyle antrenman yapamıyorum','Aynı bölge tekrar tekrar sakatlanıyor'],[['Akut dönem','Ödem ve ağrı kontrolü, korunarak hareket.','1. hafta'],['Kuvvet ve denge','Kas gücü ve denge çalışmaları.','2.–5. hafta'],['Spora dönüş','Branşa özel testler ve kademeli antrenman.','6. hafta ve sonrası']],'4–12 hafta',1,'f3','Fizyoterapist eşliğinde direnç bandıyla egzersiz'],
+  ['ameliyat','Ameliyat sonrası','Ameliyat sonrası','Ameliyat sonrası rehabilitasyon','Diz, kalça ve omuz ameliyatlarından sonra rehabilitasyon en az ameliyat kadar önemlidir. Hekiminizin protokolüne uygun olarak klinikte ya da evde çalışıyoruz.',['Diz protezi ameliyatı oldum','Ön çapraz bağ ameliyatı oldum','Omuz ameliyatı oldum','Kalça protezi ameliyatı oldum','Yürümekte zorlanıyorum'],[['Erken dönem','Ödem kontrolü, hareket açıklığı ve yürüme eğitimi.','0.–6. hafta'],['Güçlendirme','Kas gücü, denge ve günlük aktivitelere dönüş.','6.–12. hafta'],['Tam dönüş','İşe, spora ve tüm aktivitelere dönüş.','3. ay ve sonrası']],'3–6 ay, 20 seans ve üzeri',2,'f4','Fizyoterapistin hastanın ayak bileğiyle çalışması'],
+  ['postur','Postür ve skolyoz','Postür','Postür bozukluğu ve skolyoz','Kamburluk, omuz düşüklüğü veya skolyoz; kişiye özel egzersiz programı ve klinik pilatesle desteklenebilir. Başlangıçta ölçüyor, ilerlemeyi de ölçerek takip ediyoruz.',['Omuzlarım öne düşüyor','Omuzlarım arasında yükseklik farkı var','Skolyoz tanısı aldım','Uzun süre ayakta kalınca yoruluyorum','Çocuğumun duruşu bozuk'],[['Postür analizi','Fotoğraflı ölçüm ve esneklik testleri.','1. seans'],['Kişisel program','Klinik pilates ve düzeltici egzersizler.','1.–10. seans'],['Tekrar ölçüm','İlk ölçümle karşılaştırmalı değerlendirme.','10. seans']],'10–20 seans',1,'f8','Fizyoterapistin hastanın kalça ve bel duruşunu düzeltmesi'],
+  ['emin','Henüz emin değilim','Değerlendirme','Önce değerlendirelim','Ağrının kaynağını bilmemek olağandır. Değerlendirme seansında hareket testleriyle nedeni belirler, size uygun tedavi planını çıkarırız.',['Ağrım var ama nedenini bilmiyorum','Hekimim fizyoterapi önerdi','Daha önce fizyoterapi almadım','Ağrı kesiciyle idare ediyorum','Hareketlerim kısıtlandı'],[['Değerlendirme','Hareket ve kuvvet testleri, raporların incelenmesi.','45 dakika'],['Plan','Seans sayısı ve yöntemler baştan konuşulur.','İlk seans'],['Karar','Devam edip etmemeye siz karar verirsiniz.','Taahhüt yok']],'İlk adım değerlendirme seansı',0,'f5','Fizyoterapist eşliğinde dambılla egzersiz']
+ ],
+ pk:{modes:[['Klinikte',1],['Evde',1.33]],unit:'seans',len:'Seans süresi 50 dakika',gift:'İlk değerlendirmedeki postür analizi tüm seçeneklerde ücretsizdir.',lead:'Seçtiğiniz şikâyet için önerilen paket işaretlidir.',
+  list:[['Tek seans','Değerlendirme ve tek bir şikâyet için.',1,1800,['Hareket ve kas testi','Kişisel ev egzersiz programı']],
+        ['10 seans','Bel, boyun ve eklem şikâyetlerinin çoğu için.',10,16000,['Hedefi ve süresi belli tedavi planı','Her seansta birebir manuel terapi']],
+        ['20 seans','Ameliyat sonrası ve uzun süreli rehabilitasyon.',20,30000,['Ameliyattan spora dönüşe tüm süreç','Her beş seansta ara ölçüm']]]},
+ pro:{name:'Fzt. Mert Yılmaz',title:'Ortopedik ve sporcu rehabilitasyonu',about:'Bel ve boyun problemleri, spor yaralanmaları ve ameliyat sonrası rehabilitasyon üzerine çalışıyorum. Her seansı birebir yapıyor, tedaviyi ev egzersizleriyle destekleyerek kalıcı sonuç hedefliyorum.',
+  edu:[['Lisans','Fizyoterapi ve rehabilitasyon'],['Sertifika','Manuel terapi'],['Sertifika','Kinesio bantlama'],['Eğitmenlik','Klinik pilates']],
+  img:'f5',alt:'Fizyoterapist eşliğinde egzersiz yapan hasta',cap:'Bakırköy’deki klinikte birebir seans',gal:[['f6','Egzersiz ekipmanları'],['f3','Direnç bandı çalışması'],['f2','Manuel terapi']],galt:'Klinikte aynı anda tek danışanla çalışılır; tüm ekipman seans için hazırlanır.'},
+ prices:[['Postür analizi','20 dakika',0],['Değerlendirme seansı','45 dakika',1800],['Fizyoterapi seansı','50 dakika, birebir',1800],['Evde fizyoterapi','50 dakika, ekipmanlı',2400],['Klinik pilates','50 dakika, birebir',1500]],
+ faq:[['Hekim raporu gerekli mi?','Tanınız varsa raporunuzu ve görüntülemelerinizi getirmeniz tedaviyi hızlandırır. Değerlendirmeye rapor olmadan da gelebilirsiniz; gerekirse hekime yönlendiririz.'],['Özel sağlık sigortası geçerli mi?','Anlaşmalı sigorta şirketleri için bizi arayın. Fatura ile sigortanıza geri ödeme başvurusu da yapabilirsiniz.'],['Seansa ne giymeliyim?','Rahat bir eşofman ve tişört yeterlidir. Klinikte soyunma odası bulunur.'],['Evde fizyoterapi hangi bölgelerde veriliyor?','Bakırköy, Bahçelievler, Zeytinburnu, Yeşilköy ve Florya. Diğer ilçeler için bizi arayın.']],
+ loc:{h:'Bakırköy',l:'Marmaray istasyonuna dört dakika yürüme mesafesinde, asansörlü ve engelli erişimine uygun klinik.',addr:'Örnek Sok. No: 5, Kat 2\nZeytinlik Mah., Bakırköy / İstanbul',map:'Zeytinlik Bakırköy İstanbul'},
+ hours:[['08:30','20:00'],['08:30','20:00'],['08:30','20:00'],['08:30','20:00'],['08:30','20:00'],['09:00','17:00'],null],
+ note:['Şikâyetiniz (isteğe bağlı)','Örneğin sağ dizimde üç haftadır ağrı var'],
+ foot:['Fizyoterapi, hekim tanısı ve yönlendirmesi doğrultusunda uygulanır.'],warn:''
+}
+};
+const KEYS=Object.keys(S);
+
+/* ---------- yardımcılar ---------- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tl=n=>n?(Math.round(n/100)*100).toLocaleString('tr-TR')+' ₺':'Ücretsiz';
+const p2=n=>String(n).padStart(2,'0');
+const ymd=t=>t.getFullYear()+'-'+p2(t.getMonth()+1)+'-'+p2(t.getDate());
+const DAYS=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];
+const DS=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
+const wd=d=>(d.getDay()+6)%7;
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return(h>>>0)%100};
+const im=(el,f,alt)=>{el.src='img/'+f+'.webp';el.alt=alt};
+const smooth=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+
+/* ---------- durum ---------- */
+const fresh=k=>({k,c:0,sg:[],mode:0,pk:null,day:null,slot:null});
+let st=fresh('psikolog'),C=S[st.k],DL=[];
+const con=()=>C.c[st.c];
+
+function daysList(){
+ const out=[],now=new Date();
+ for(let i=0;i<14;i++){
+  const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i),h=C.hours[wd(d)],key=ymd(d),sl=[];
+  if(h){const a=+h[0].slice(0,2)+(+h[0].slice(3)>0?1:0),b=+h[1].slice(0,2);
+   for(let t=a;t<b;t++)sl.push({t:p2(t)+':00',busy:(i===0&&t<=now.getHours()+1)||hash(st.k+key+t)<42})}
+  out.push({d,key,sl,free:sl.filter(s=>!s.busy).length,closed:!h});
+ }
+ return out;
+}
+
+/* ---------- çiz ---------- */
+function paintSector(){
+ C=S[st.k];
+ const r=document.documentElement.style;r.setProperty('--b',C.b);r.setProperty('--bt',C.bt);
+ document.title=C.brand+' · demo';
+ $('seg').innerHTML=KEYS.map(x=>`<button type="button" data-k="${x}" aria-pressed="${x===st.k}">${S[x].label}</button>`).join('');
+ $('brand').textContent=C.brand;$('role').textContent=C.role;
+ const tel='tel:+'+C.wa,wa='https://wa.me/'+C.wa;
+ $('tel1').href=$('mt').href=tel;$('tel1').textContent=$('tel2').textContent=C.tel;
+ $('wa1').href=$('mw').href=wa;
+ const H=C.hero;$('hl').textContent=H.l;$('h1').textContent=H.h;$('hs').textContent=H.s;im($('hi'),H.img,H.alt);
+ $('facts').innerHTML=H.facts.map(f=>`<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
+ $('q').textContent=C.q;$('ql').textContent=C.ql;
+ $('yl').textContent=C.yl;$('pl').textContent=C.pk.lead;$('gift').textContent=C.pk.gift;
+ const P=C.pro;$('pn').textContent=P.name;$('pt').textContent=P.title;$('pa').textContent=P.about;
+ im($('ri'),P.img,P.alt);$('rc').textContent=P.cap;
+ $('edu').innerHTML=P.edu.map(e=>`<li>${esc(e[1])}<span>${esc(e[0])}</span></li>`).join('');
+ $('gal').innerHTML=P.gal.map(g=>`<div class="ph"><img src="img/${g[0]}.webp" alt="${esc(g[1])}" loading="lazy"></div>`).join('')+`<p class="small">${esc(P.galt)}</p>`;
+ $('prices').innerHTML=C.prices.map(p=>`<li><span>${esc(p[0])}</span><b>${tl(p[2])}</b><small>${esc(p[1])}</small></li>`).join('');
+ $('qa').innerHTML=C.faq.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
+ $('lh').textContent=C.loc.h;$('ll').textContent=C.loc.l;$('addr').textContent=C.loc.addr;
+ $('map').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(C.loc.map);
+ const td=wd(new Date());
+ $('hrs').innerHTML=C.hours.map((h,i)=>`<tr${i===td?' class="now"':''}><td>${DAYS[i]}</td><td>${h?h[0]+'–'+h[1]:'Kapalı'}</td></tr>`).join('');
+ $('ntl').textContent=C.note[0];$('nt').placeholder=C.note[1];
+ $('len').textContent=C.pk.len;
+ $('fn').innerHTML=(C.warn?`<p class="warn">${esc(C.warn)}</p>`:'')+C.foot.map(f=>`<p>${esc(f)}</p>`).join('')+'<p>Bu site bir demo tasarımıdır. Kişi adları, adres, telefon, eğitim bilgileri, ücretler ve takvimdeki dolu saatler örnektir.</p>';
+ $('fcp').textContent='© 2026 '+C.brand+' · '+C.dist;
+ DL=daysList();
+ paintConcern();
+}
+
+function paintConcern(){
+ const c=con();
+ $('tps').innerHTML=C.c.map((x,i)=>`<button type="button" class="tp" data-c="${i}" aria-pressed="${i===st.c}"><span><b>${esc(x[1])}</b><small>${esc(x[2])}</small></span><i aria-hidden="true">→</i></button>`).join('');
+ $('jc').textContent=c[1];
+ $('ut').textContent=c[2];$('uh').textContent=c[3];$('ui').textContent=c[4];
+ im($('ci'),c[9],c[10]);
+ $('signs').innerHTML=c[5].map((s,i)=>`<li><label><input type="checkbox" data-s="${i}"${st.sg.includes(i)?' checked':''}>${esc(s)}</label></li>`).join('');
+ paintFb();
+ $('road').innerHTML=c[6].map((s,i)=>`<li><span class="n">${i+1}. aşama</span><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><small>${esc(s[2])}</small></li>`).join('');
+ $('dur').textContent=c[7];
+ paintPlan();
+}
+function paintFb(){const n=st.sg.length;$('fb').textContent=n===0?C.fb[2]:n<3?C.fb[0]:C.fb[1]}
+
+function paintPlan(){
+ const P=C.pk,m=P.modes[st.mode],rec=con()[8];
+ $('mode').innerHTML=P.modes.map((x,i)=>`<button type="button" data-m="${i}" aria-pressed="${i===st.mode}">${esc(x[0])}</button>`).join('');
+ $('pks').innerHTML=P.list.map((g,i)=>{const tot=g[3]*m[1];return`<article class="pk${i===rec?' rec':''}${st.pk===i?' sel':''}"><span class="tag">${i===rec?'Önerilen başlangıç':''}</span><h3>${esc(g[0])}</h3><p class="for">${esc(g[1])}</p><p class="amt">${tl(tot)}</p><p class="per">${g[2]>1?`${g[2]} ${P.unit}, ${P.unit} başına ${tl(tot/g[2])}`:'Tek '+P.unit}</p><ul>${g[4].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button type="button" class="btn${i===rec||st.pk===i?'':' o'}" data-p="${i}">${st.pk===i?'Seçildi':'Bu seçenekle devam et'}</button></article>`}).join('');
+ paintSum();
+}
+
+function paintCal(){
+ if(!DL.length)return;
+ if(st.day==null||!DL.find(d=>d.key===st.day&&d.free))st.day=(DL.find(d=>d.free)||DL[0]).key;
+ const cur=DL.find(d=>d.key===st.day);
+ $('mon').textContent=cur.d.toLocaleDateString('tr-TR',{month:'long',year:'numeric'});
+ $('days').innerHTML=DL.map(d=>`<button type="button" class="day" data-d="${d.key}" aria-pressed="${d.key===st.day}"${d.free?'':' disabled'} aria-label="${d.d.toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long'})}, ${d.closed?'kapalı':d.free+' boş saat'}"><span>${DS[wd(d.d)]}</span><b>${d.d.getDate()}</b><small>${d.closed?'Kapalı':d.free?d.free+' boş':'Dolu'}</small></button>`).join('');
+ $('slots').innerHTML=cur.sl.map(s=>`<button type="button" class="slot" data-t="${s.t}"${s.busy?` disabled aria-label="${s.t} dolu"`:''} aria-pressed="${st.slot===s.t}">${s.t}</button>`).join('');
+ $('who').classList.toggle('on',!!st.slot);
+ paintSum();
+}
+
+function paintSum(){
+ const P=C.pk,g=P.list[st.pk??con()[8]],m=P.modes[st.mode],d=DL.find(x=>x.key===st.day);
+ $('sc').textContent=con()[1];$('sp').textContent=g[0];$('sm').textContent=m[0];
+ $('ss').textContent=st.slot&&d?d.d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'short'})+', '+st.slot:'Seçilmedi';
+ $('sf').textContent=tl(g[3]*m[1]);
+}
+
+/* ---------- olaylar ---------- */
+const save=()=>window.claude?.hot?.snapshot?.(()=>({st,f:{ad:$('ad').value,tl:$('tl').value,nt:$('nt').value}}));
+const go=k=>{st=fresh(k);paintSector();paintCal();save()};
+$('seg').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b&&b.dataset.k!==st.k){go(b.dataset.k);history.replaceState(null,'','#'+st.k)}});
+$('tps').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;st.c=+b.dataset.c;st.sg=[];st.pk=null;paintConcern();save();$('anla').scrollIntoView({behavior:smooth()})});
+$('signs').addEventListener('change',e=>{const i=+e.target.dataset.s;st.sg=e.target.checked?[...st.sg,i]:st.sg.filter(x=>x!==i);paintFb();save()});
+$('mode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){st.mode=+b.dataset.m;paintPlan();save()}});
+$('pks').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;st.pk=+b.dataset.p;paintPlan();save();$('saat').scrollIntoView({behavior:smooth()})});
+$('days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b||b.disabled)return;st.day=b.dataset.d;st.slot=null;paintCal();save()});
+$('slots').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b||b.disabled)return;st.slot=b.dataset.t;paintCal();save();setTimeout(()=>$('ad').focus({preventScroll:true}),0)});
+const shift=n=>{const el=$('days');el.scrollBy({left:n*el.firstElementChild.offsetWidth*4,behavior:smooth()})};
+$('dl').addEventListener('click',()=>shift(-1));$('dr').addEventListener('click',()=>shift(1));
+$('days').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();shift(1)}if(e.key==='ArrowLeft'){e.preventDefault();shift(-1)}});
+for(const id of['ad','tl','nt'])$(id).addEventListener('input',save);
+$('who').addEventListener('submit',e=>{
+ e.preventDefault();
+ const ad=$('ad').value.trim(),ph=$('tl').value.replace(/\D/g,'');
+ if(!ad){$('er').textContent='Lütfen adınızı ve soyadınızı yazın.';$('ad').focus();return}
+ if(ph.length<10){$('er').textContent='Lütfen geçerli bir telefon numarası girin.';$('tl').focus();return}
+ $('er').textContent='';
+ const d=DL.find(x=>x.key===st.day).d.toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long'});
+ $('okh').textContent='Teşekkür ederiz, '+ad.split(' ')[0]+'.';
+ $('okp').textContent=`${d}, saat ${st.slot} için ${$('sp').textContent.toLowerCase()} talebiniz alındı (${$('sm').textContent.toLowerCase()}). Randevunuzu onaylamak için kısa süre içinde sizi arayacağız. Demo sayfadır, talep gönderilmemiştir.`;
+ $('pick').hidden=true;$('ok').classList.add('on');
+ for(const id of['ad','tl','nt'])$(id).value='';
+ save();
+});
+$('again').addEventListener('click',()=>{st.slot=null;$('ok').classList.remove('on');$('pick').hidden=false;paintCal();save()});
+
+const IDS=['anla','yontem','plan','saat'],links=[...$('jsteps').querySelectorAll('a')];
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const i=IDS.indexOf(e.target.id);links.forEach((a,j)=>{a.classList.toggle('on',j===i);a.classList.toggle('done',j<i)})}},{rootMargin:'-45% 0px -50% 0px'});
+IDS.forEach(id=>io.observe($(id)));
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(S[h]&&h!==st.k)go(h)});
+
+function start(d){
+ const h=location.hash.slice(1);
+ if(d?.st&&S[d.st.k])st=Object.assign(fresh(d.st.k),d.st);else if(S[h])st.k=h;
+ paintSector();paintCal();
+ if(d?.f)for(const id of['ad','tl','nt'])if(d.f[id])$(id).value=d.f[id];
+}
+const hot=window.claude?.hot;
+hot?.ready?hot.ready(start):start(hot?.data??null);
+}
+</script>
+</body>
+</html>

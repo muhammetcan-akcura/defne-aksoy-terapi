@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <defs>
+    <linearGradient id="eb-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2d6d3"/>
+      <stop offset="100%" stop-color="#f4efe8"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="bg-backdrop" width="800" height="800" fill="url(#eb-bg)"/>
+  <circle cx="400" cy="400" r="265" fill="#c8d5cd" opacity="0.45"/>
+
+  <g id="mg-parent">
+    <path d="M165 620 C165 465 215 415 285 415 C355 415 395 465 395 620 Z" fill="#2b2546"/>
+    <circle cx="280" cy="345" r="46" fill="#ecc4a8"/>
+    <path d="M234 340 C234 290 326 290 326 340 Z" fill="#3a2c2b"/>
+  </g>
+
+  <g id="mg-child">
+    <path d="M435 620 C435 500 470 460 525 460 C580 460 615 500 615 620 Z" fill="#f2b544"/>
+    <circle cx="525" cy="395" r="40" fill="#e8b89a"/>
+    <path d="M485 390 C485 348 565 348 565 390 Z" fill="#1b1a1f"/>
+  </g>
+
+  <g id="fg-sapling">
+    <path d="M400 620 L400 495" stroke="#3e6b65" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="372" cy="515" rx="28" ry="14" fill="#5e8c77" transform="rotate(-25 372 515)"/>
+    <ellipse cx="428" cy="500" rx="28" ry="14" fill="#7aa38e" transform="rotate(25 428 500)"/>
+  </g>
+</svg>

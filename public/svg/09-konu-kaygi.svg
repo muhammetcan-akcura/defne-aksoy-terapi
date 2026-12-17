@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <defs>
+    <linearGradient id="ky-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2b2546"/>
+      <stop offset="65%" stop-color="#dcc6dc"/>
+      <stop offset="100%" stop-color="#f4efe8"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="bg-sky" width="800" height="800" fill="url(#ky-bg)"/>
+  <circle cx="400" cy="430" r="210" fill="#f2b544" opacity="0.28"/>
+
+  <g id="mg-swirls" fill="none" stroke-linecap="round">
+    <path d="M220 210 C280 120 390 250 450 150 C500 80 570 190 610 150" stroke="#f2d6d3" stroke-width="5" opacity="0.65"/>
+    <path d="M180 265 C250 190 360 295 430 215 C490 150 560 255 635 215" stroke="#c8d5cd" stroke-width="4" opacity="0.7"/>
+  </g>
+
+  <g id="fg-person">
+    <path d="M250 670 C250 500 310 440 400 440 C490 440 550 500 550 670 Z" fill="#2b2546"/>
+    <circle cx="400" cy="365" r="56" fill="#ecc4a8"/>
+    <path d="M344 360 C344 305 456 305 456 360 Z" fill="#1b1a1f"/>
+    <circle cx="400" cy="545" r="42" fill="none" stroke="#f2b544" stroke-width="4"/>
+    <circle cx="400" cy="545" r="18" fill="#c8d5cd"/>
+  </g>
+
+  <g id="fg-leaves" fill="#5e8c77">
+    <ellipse cx="220" cy="655" rx="45" ry="20" transform="rotate(-25 220 655)"/>
+    <ellipse cx="580" cy="655" rx="45" ry="20" transform="rotate(25 580 655)"/>
+  </g>
+</svg>

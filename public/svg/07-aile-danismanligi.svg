@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="ad-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c8d5cd"/>
+      <stop offset="100%" stop-color="#f4efe8"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="bg-backdrop" width="800" height="600" fill="url(#ad-bg)"/>
+  <path id="mg-house" d="M120 530 L120 260 L400 85 L680 260 L680 530 Z" fill="#ffffff" opacity="0.72" stroke="#ddd5ca" stroke-width="4"/>
+
+  <circle cx="400" cy="230" r="105" fill="#7aa38e" opacity="0.35"/>
+  <circle cx="325" cy="255" r="75" fill="#f2b544" opacity="0.25"/>
+  <circle cx="475" cy="255" r="75" fill="#dcc6dc" opacity="0.45"/>
+
+  <g id="fg-family">
+    <path d="M195 530 C195 405 225 365 268 365 C310 365 340 405 340 530 Z" fill="#2b2546"/>
+    <circle cx="268" cy="312" r="35" fill="#e8b89a"/>
+    <path d="M342 530 C342 440 365 410 400 410 C435 410 458 440 458 530 Z" fill="#f2b544"/>
+    <circle cx="400" cy="365" r="30" fill="#ecc4a8"/>
+    <path d="M460 530 C460 405 490 365 532 365 C575 365 605 405 605 530 Z" fill="#d97d65"/>
+    <circle cx="532" cy="312" r="35" fill="#e5b393"/>
+  </g>
+</svg>

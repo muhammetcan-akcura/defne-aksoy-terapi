@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sağlık demo şablonu</title>
+<meta name="claude:search" content="Psikolog, diyetisyen ve fizyoterapist için tek tasarımdan üretilen demo web sitesi şablonu. Üstteki seçiciyle sektör değişir; içerik, renkler ve çizimler o branşa göre yenilenir. Ziyaretçi hizmetleri görür, görüşme şekline göre paket fiyatlarını karşılaştırır, uzman profilini ve sık sorulan soruları okur, iki adımlı randevu formunu doldurur. Apple tarzı büyük başlıklar, düz renk alanları, buzlu cam menü; klinik, danışmanlık merkezi, sağlık sitesi şablonu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1d1d1f;--mute:#6e6e73;--soft:#f5f5f7;--line:#d2d2d7;--d:#1c2b45;--m:#2e4a73;--l:#f3efe8;--a:#e98a4f;--ai:#1d1d1f;--h:#2f5ea8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;letter-spacing:-.011em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.028em;line-height:1.06}
+p{margin:0}
+a{color:var(--h);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--a) 70%,#000);outline-offset:2px;border-radius:6px}
+.w{max-width:1120px;margin:0 auto;padding-inline:max(20px,4vw)}
+.c{text-align:center}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:980px;background:var(--d);color:#fff;font:500 17px Inter,sans-serif;border:0;cursor:pointer;transition:transform .2s,background .2s}
+.pill:hover{text-decoration:none;transform:translateY(-1px)}
+.pill.o{background:transparent;color:var(--d);box-shadow:inset 0 0 0 1.5px var(--d)}
+.pill.o:hover{background:var(--d);color:#fff}
+.pill.ac{background:var(--a);color:var(--ai)}
+.more{font-weight:500}
+.more:after{content:" ›"}
+.ctas{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:26px}
+.c .ctas{justify-content:center}
+.ttl{font-size:clamp(34px,5vw,54px)}
+.lead{color:var(--mute);font-size:clamp(18px,2vw,21px);margin-top:14px;max-width:36em}
+.c .lead{margin-inline:auto}
+section{padding-block:clamp(64px,8vw,112px)}
+
+/* demo switcher */
+.demo{background:#111;color:#cfcfd4;font-size:13px}
+.demo .w{display:flex;align-items:center;justify-content:center;gap:12px;min-height:44px;flex-wrap:wrap;padding-block:6px}
+.seg{display:inline-flex;background:#2a2a2d;border-radius:980px;padding:3px;gap:2px}
+.seg button{border:0;background:none;color:#cfcfd4;font:500 13px Inter,sans-serif;padding:0 14px;min-height:32px;border-radius:980px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:#111}
+
+/* nav */
+.gn{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--d) 86%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+.gn .w{display:flex;align-items:center;justify-content:space-between;height:52px;gap:20px}
+.gn a{color:#f1f1f4;font-size:13px;opacity:.85}
+.gn a:hover{opacity:1;text-decoration:none}
+.gn nav{display:flex;flex:1;justify-content:space-between;max-width:640px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px;opacity:1!important;white-space:nowrap}
+.logo i{width:22px;height:22px;border-radius:50%;background:var(--a);display:grid;place-items:center;font:700 11px Inter,sans-serif;color:var(--ai);font-style:normal}
+.gn .tel{font-weight:500}
+.mb{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;margin-right:-10px}
+.mb svg{width:20px;height:20px;stroke:#f1f1f4}
+.rib{background:var(--l);text-align:center;font-size:14px;padding:13px 20px}
+
+/* hero */
+.hero{background:var(--l);padding-block:clamp(36px,5vw,64px) clamp(48px,6vw,80px)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(44px,7vw,84px);color:var(--d)}
+.hero .sub{font-size:clamp(21px,2.4vw,27px);font-weight:500;margin-top:14px;letter-spacing:-.018em}
+.hero .tag{color:#4a4a50;margin-top:14px;max-width:30em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px;padding:0;list-style:none}
+.chips li{display:flex;align-items:center;gap:7px;background:#fff;border-radius:980px;padding:7px 14px 7px 10px;font-size:14px;font-weight:500}
+.chips svg{width:18px;height:18px;fill:none;stroke:var(--m);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.art{background:var(--m);border-radius:32px;aspect-ratio:1/1;overflow:hidden;display:grid;place-items:center}
+.art svg{width:100%;height:100%;display:block}
+
+/* big tile */
+.big{background:var(--d);color:#f5f5f7;overflow:hidden}
+.big .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.big h2{font-size:clamp(40px,6vw,68px)}
+.big .sub{font-size:clamp(20px,2.3vw,26px);font-weight:500;margin-top:10px;color:#d8dbe2}
+.big .more{color:color-mix(in srgb,var(--a) 70%,#fff)}
+.facts{display:grid;gap:2px;border-radius:24px;overflow:hidden}
+.facts div{background:rgba(255,255,255,.07);padding:24px 28px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.facts b{font-size:clamp(28px,3.4vw,40px);font-weight:600;letter-spacing:-.02em}
+.facts span{color:#b9bdc7;font-size:15px}
+
+/* service tiles */
+.svc{padding-block:12px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-inline:12px}
+.tile{border-radius:28px;min-height:clamp(340px,36vw,430px);padding:clamp(36px,4vw,52px) 28px;display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--l)}
+.tile.dk{background:var(--m);color:#fff}
+.tile.dk .price{color:#e6e8ee}
+.tile svg{width:76px;height:76px;margin:0 0 auto;fill:none;stroke:var(--m);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tile.dk svg{stroke:#fff}
+.tile svg .f{fill:var(--a);stroke:none}
+.tile h2{font-size:clamp(30px,3.6vw,42px);margin-top:28px}
+.tile .sub{font-size:clamp(17px,1.8vw,20px);margin-top:8px}
+.tile .price{font-size:15px;margin-top:8px;color:var(--mute)}
+.tile .ctas{margin-top:18px}
+.tile.dk .pill{background:#fff;color:var(--d)}
+.tile.dk .more{color:#fff}
+
+/* packages */
+.cmp{background:var(--soft)}
+.pick{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:32px 0 10px;align-items:end}
+.pick label{display:grid;gap:5px;font-size:13px;color:var(--mute);text-align:left}
+select,input,textarea{font:16px Inter,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;min-height:52px;padding:0 16px;width:100%;letter-spacing:-.01em}
+.pick select{min-width:220px}
+textarea{padding:14px 16px;min-height:104px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--m);outline:0;box-shadow:0 0 0 4px color-mix(in srgb,var(--m) 18%,transparent)}
+.mode{display:inline-flex;background:#e6e6ea;border-radius:14px;padding:4px;gap:4px;height:52px}
+.mode button{border:0;background:none;border-radius:10px;padding:0 18px;font:500 15px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.mode button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.code{font-size:15px;color:var(--mute);margin-bottom:40px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.col{padding:28px clamp(14px,2.4vw,32px) 32px;text-align:center;border-left:1px solid var(--line)}
+.col:first-child{border-left:0}
+.col.pop{background:#fff;border-radius:26px;box-shadow:0 8px 34px rgba(0,0,0,.07);border-left-color:transparent}
+.col.pop+.col{border-left-color:transparent}
+.badge{display:block;min-height:20px;margin-bottom:6px;color:color-mix(in srgb,var(--a) 65%,#000);font-size:13px;font-weight:600}
+.col h3{font-size:clamp(23px,2.5vw,30px)}
+.col .for{color:var(--mute);margin-top:6px;min-height:3em;font-size:15px}
+.col .amt{font-size:clamp(28px,3vw,36px);font-weight:600;margin-top:18px;letter-spacing:-.02em}
+.col .per{color:var(--mute);font-size:13px}
+.gift{display:inline-block;margin-top:12px;background:color-mix(in srgb,var(--a) 20%,#fff);color:color-mix(in srgb,var(--a) 45%,#000);border-radius:980px;padding:6px 14px;font-size:13px;font-weight:500}
+.col ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:16px;font-size:15px;color:#424245}
+.col li{padding-top:16px;border-top:1px solid var(--line)}
+.col li b{display:block;color:var(--ink);font-size:17px;font-weight:600}
+.col .pill{margin-top:26px}
+.promise{display:flex;gap:16px;align-items:center;max-width:680px;margin:44px auto 0;background:#fff;border-radius:20px;padding:20px 24px;text-align:left}
+.promise svg{flex:none;width:36px;height:36px;fill:none;stroke:var(--m);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.promise b{display:block}
+.promise span{color:var(--mute);font-size:15px}
+.note{font-size:12px;color:var(--mute);margin-top:36px;line-height:1.5}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:52px;list-style:none;padding:0;counter-reset:s}
+.steps li{position:relative;padding:0 20px 0 0}
+.steps li:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--d);color:#fff;font-weight:600;position:relative;z-index:1}
+.steps li:after{content:"";position:absolute;top:21px;left:44px;right:0;height:2px;background:var(--line)}
+.steps li:last-child:after{display:none}
+.steps h3{font-size:21px;margin-top:20px;letter-spacing:-.015em}
+.steps p{color:var(--mute);font-size:15px;margin-top:8px}
+.steps small{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:var(--m)}
+
+/* expert */
+.pro{background:var(--l)}
+.pro .w{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.card0{background:var(--m);color:#fff;border-radius:32px;padding:40px 32px;text-align:center}
+.mono{width:150px;height:150px;border-radius:50%;margin:0 auto;background:var(--a);color:var(--ai);display:grid;place-items:center;font-size:54px;font-weight:600;letter-spacing:-.03em}
+.card0 h3{font-size:26px;margin-top:24px}
+.card0 p{color:#dde1e8;margin-top:6px;font-size:15px}
+.card0 .ctas{justify-content:center}
+.card0 .pill{background:#fff;color:var(--d)}
+.pro .about{font-size:clamp(19px,2vw,22px);line-height:1.5;margin-top:20px;letter-spacing:-.015em}
+.edu{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.edu li{background:#fff;border-radius:16px;padding:16px 18px;font-size:15px}
+.edu li b{display:block;font-size:13px;color:var(--mute);font-weight:500;margin-bottom:2px}
+.sample{font-size:12px;color:var(--mute);margin-top:16px}
+
+/* why rail */
+.why{padding-bottom:40px}
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:36px max(20px,calc((100vw - 1060px)/2)) 30px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(320px,78vw);scroll-snap-align:center;background:var(--soft);border-radius:28px;padding:32px 30px;min-height:360px;display:flex;flex-direction:column}
+.card svg{width:44px;height:44px;margin-bottom:auto;stroke:var(--m);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:25px;margin-top:40px}
+.card p{color:var(--mute);margin-top:10px;font-size:16px}
+.card.dk{background:var(--d);color:#f5f5f7}.card.dk svg{stroke:#fff}.card.dk p{color:#b9bdc7}
+.nav2{display:flex;gap:12px;justify-content:flex-end;padding-inline:max(20px,calc((100vw - 1060px)/2))}
+.nav2 button{width:44px;height:44px;border-radius:50%;border:0;background:#e8e8ed;cursor:pointer;font-size:22px;color:#1d1d1f;line-height:1}
+.nav2 button:hover{background:#dcdce0}
+
+/* faq */
+.faq{background:var(--soft)}
+.qa{max-width:780px;margin:40px auto 0}
+.qa details{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:22px 0;font-size:clamp(18px,2vw,21px);font-weight:600;letter-spacing:-.015em}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary:after{content:"+";font-weight:400;font-size:26px;line-height:1;color:var(--m);flex:none;transition:transform .2s}
+.qa details[open] summary:after{transform:rotate(45deg)}
+.qa p{color:#424245;padding:0 0 24px;max-width:42em}
+
+/* location */
+.loc{background:var(--d);color:#f5f5f7}
+.loc .lead{color:#b9bdc7}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:56px;border-radius:24px;overflow:hidden;text-align:left}
+.info>div{background:rgba(255,255,255,.07);padding:30px 28px}
+.info h3{font-size:15px;color:#b9bdc7;font-weight:500;letter-spacing:0;margin-bottom:10px}
+.info p{font-size:19px;font-weight:500;white-space:pre-line}
+.info a{color:color-mix(in srgb,var(--a) 70%,#fff)}
+.info table{width:100%;border-collapse:collapse;font-size:15px}
+.info td{padding:4px 0}
+.info td:last-child{text-align:right;color:#d2d2d7}
+.info tr.now td{color:color-mix(in srgb,var(--a) 70%,#fff);font-weight:600}
+.near{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:30px}
+.near span{border:1px solid rgba(255,255,255,.22);border-radius:980px;padding:8px 16px;font-size:14px;color:#d8dbe2}
+
+/* booking */
+.book form{max-width:640px;margin:40px auto 0;display:grid;gap:14px;text-align:left}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fl{position:relative}
+.fl input,.fl select{padding-top:18px}
+.fl textarea{padding-top:28px}
+.fl span{position:absolute;left:17px;top:7px;font-size:12px;color:var(--mute);pointer-events:none}
+.err{color:#d70015;font-size:14px;min-height:1.3em;text-align:center}
+.ok{display:none;background:var(--l);border-radius:18px;padding:20px 22px;text-align:center}
+.ok.on{display:block}
+.book .pill{justify-self:center;min-width:220px}
+.stp{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.stp b{color:var(--ink);font-weight:600}
+.prog{height:4px;background:#e8e8ed;border-radius:2px;overflow:hidden}
+.prog i{display:block;height:100%;width:50%;background:var(--m);transition:width .35s}
+.st1{display:grid;gap:14px}
+.st2{display:none}
+form.s2 .st1{display:none}
+form.s2 .st2{display:grid;gap:14px}
+form.s2 .prog i{width:100%}
+.got{background:var(--soft);border-radius:14px;padding:14px 18px;font-size:15px;text-align:center}
+.lnk{background:none;border:0;color:var(--h);font:15px Inter,sans-serif;cursor:pointer;justify-self:center;min-height:44px;padding:0 12px}
+.small{text-align:center;font-size:13px;color:var(--mute)}
+.book .promise{background:var(--soft)}
+
+footer{background:var(--soft);color:var(--mute);font-size:13px;line-height:1.5;padding-block:22px 32px}
+.fn{border-bottom:1px solid var(--line);padding-bottom:16px;display:grid;gap:8px}
+.fn .warn{color:var(--ink);font-weight:500}
+.fc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-block:20px;border-bottom:1px solid var(--line)}
+footer h4{margin:0 0 8px;color:var(--ink);font-size:13px;font-weight:600}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{color:#424245}
+.bt{padding-top:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mbar{display:none}
+
+@media(max-width:860px){
+ .mbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line)}
+ .mbar a{min-height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:15px;font-weight:500;background:#e8e8ed;color:var(--ink);text-decoration:none}
+ .mbar a.go{background:var(--d);color:#fff}
+ .mbar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+ .gn nav{display:none;position:absolute;top:52px;left:0;right:0;flex-direction:column;background:var(--d);padding:10px 28px 24px;max-width:none}
+ .gn nav.open{display:flex}
+ .gn nav a{font-size:22px;font-weight:600;padding:8px 0;opacity:1}
+ .mb{display:block}
+ .gn .tel{margin-left:auto}
+ .hero .w,.big .w,.pro .w{grid-template-columns:minmax(0,1fr)}
+ .art{max-width:520px;width:100%;margin:0 auto}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .cols{grid-template-columns:minmax(0,1fr);gap:24px}
+ .col{border-left:0}
+ .col.pop{order:-1}
+ .col .for{min-height:0}
+ .steps{grid-template-columns:minmax(0,1fr);gap:28px}
+ .steps li{padding:0 0 0 64px}
+ .steps li:before{position:absolute;left:0;top:-4px}
+ .steps li:after{top:44px;bottom:-32px;left:21px;right:auto;width:2px;height:auto}
+ .steps h3{margin-top:0}
+ .info{grid-template-columns:minmax(0,1fr)}
+ .fc{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:540px){.two,.edu{grid-template-columns:minmax(0,1fr)}.pick label,.mode{flex:1 1 100%}.pick select{min-width:0}.mode button{flex:1}.demo .w{gap:6px}.seg button{padding:0 10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="demo"><div class="w"><span>Demo şablon · Sektör:</span><div class="seg" id="seg" role="group" aria-label="Sektör seç"></div></div></div>
+
+<header class="gn">
+ <div class="w">
+  <a class="logo" href="#ust"><i id="lg"></i><span id="brand"></span></a>
+  <nav id="nav">
+   <a href="#hizmetler">Hizmetler</a>
+   <a href="#paketler">Ücretler</a>
+   <a href="#surec">Süreç</a>
+   <a href="#uzman">Uzman</a>
+   <a href="#sss">SSS</a>
+   <a href="#konum">Konum</a>
+   <a href="#randevu">Randevu</a>
+  </nav>
+  <a class="tel" id="tel1" href="#"></a>
+  <button class="mb" id="mb" aria-label="Menü" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 20 20" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M2 6h16M2 14h16"/></svg></button>
+ </div>
+</header>
+
+<p class="rib"><span id="rib"></span> <a class="more" href="#randevu">Randevu al</a></p>
+
+<main id="ust">
+<section class="hero">
+ <div class="w">
+  <div>
+   <h1 id="h1"></h1>
+   <p class="sub" id="hsub"></p>
+   <p class="tag" id="htag"></p>
+   <div class="ctas"><a class="pill" href="#randevu">Randevu al</a><a class="more" href="#paketler">Ücretleri gör</a></div>
+   <ul class="chips" id="chips"></ul>
+  </div>
+  <div class="art" id="art" role="img"></div>
+ </div>
+</section>
+
+<section class="big">
+ <div class="w">
+  <div>
+   <h2 id="bh"></h2>
+   <p class="sub" id="bsub"></p>
+   <div class="ctas"><a class="pill ac" href="#randevu" id="bcta"></a><a class="more" href="#sss">Nasıl işliyor</a></div>
+  </div>
+  <div class="facts" id="facts"></div>
+ </div>
+</section>
+
+<section class="svc" id="hizmetler"><div class="grid" id="tiles"></div></section>
+
+<section class="cmp c" id="paketler">
+ <div class="w">
+  <h2 class="ttl" id="ph"></h2>
+  <div class="pick" id="pick">
+   <label><span id="q1l"></span><select id="q1"></select></label>
+   <div class="mode" id="mode" role="group" aria-label="Görüşme şekli"></div>
+  </div>
+  <p class="code" id="code"></p>
+  <div class="cols" id="cols"></div>
+  <div class="promise"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3l12 5v9c0 8-5.4 13.6-12 16-6.6-2.4-12-8-12-16V8z"/><path d="M12 18l4.5 4.5L24.5 14"/></svg><p><b id="prb"></b><span id="prs"></span></p></div>
+  <p class="note">Ücretler örnektir, KDV dahildir. Bu sayfa bir demo tasarımıdır; isim, adres, telefon ve fiyatlar örnektir.</p>
+ </div>
+</section>
+
+<section id="surec">
+ <div class="w">
+  <h2 class="ttl" id="sh"></h2>
+  <p class="lead" id="sl"></p>
+  <ol class="steps" id="steps"></ol>
+ </div>
+</section>
+
+<section class="pro" id="uzman">
+ <div class="w">
+  <div class="card0">
+   <div class="mono" id="mono" aria-hidden="true"></div>
+   <h3 id="pn"></h3>
+   <p id="pt"></p>
+   <div class="ctas"><a class="pill" href="#randevu">Randevu al</a></div>
+  </div>
+  <div>
+   <h2 class="ttl">Sizi kim karşılayacak.</h2>
+   <p class="about" id="pa"></p>
+   <ul class="edu" id="edu"></ul>
+   <p class="sample">Örnek uzman profili. Gerçek sitede uzmanın kendi fotoğrafı, diploma ve sertifika bilgileri yer alır.</p>
+  </div>
+ </div>
+</section>
+
+<section class="why" id="neden">
+ <div class="w"><h2 class="ttl" id="wh"></h2></div>
+ <div class="rail" id="rail" tabindex="0" aria-label="Neden biz kartları"></div>
+ <div class="nav2"><button id="pv" aria-label="Önceki">‹</button><button id="nx" aria-label="Sonraki">›</button></div>
+</section>
+
+<section class="faq" id="sss">
+ <div class="w c">
+  <h2 class="ttl">Sık sorulanlar.</h2>
+  <div class="qa" id="qa" style="text-align:left"></div>
+ </div>
+</section>
+
+<section class="loc c" id="konum">
+ <div class="w">
+  <h2 class="ttl" id="lh"></h2>
+  <p class="lead" id="ll"></p>
+  <div class="info">
+   <div><h3>Adres</h3><p id="addr"></p><p style="margin-top:14px;font-size:17px"><a class="more" id="map" href="#">Yol tarifi al</a></p></div>
+   <div><h3>Telefon ve WhatsApp</h3><p id="tel2"></p><p style="margin-top:14px;font-size:17px"><a class="more" id="wa1" href="#">WhatsApp'tan yaz</a></p></div>
+   <div><h3>Çalışma saatleri</h3><table aria-label="Çalışma saatleri"><tbody id="hrs"></tbody></table></div>
+  </div>
+  <div class="near" id="near"></div>
+ </div>
+</section>
+
+<section class="book c" id="randevu">
+ <div class="w">
+  <h2 class="ttl">Randevu alın.</h2>
+  <p class="lead">Numaranızı bırakın, size uygun saati birlikte bulalım.</p>
+  <form id="bk" novalidate>
+   <div class="stp"><span id="s1l"></span><span id="s2l"></span></div>
+   <div class="prog" aria-hidden="true"><i></i></div>
+   <div class="st1">
+    <label class="fl"><span>Telefon</span><input id="tl" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx"></label>
+    <label class="fl"><span id="ntl"></span><textarea id="nt"></textarea></label>
+    <p class="err" id="er1" role="alert"></p>
+    <button class="pill" type="button" id="go2">Devam et</button>
+    <p class="small">30 saniye sürer. Bilgileriniz yalnızca randevunuz için kullanılır ve kimseyle paylaşılmaz.</p>
+   </div>
+   <div class="st2">
+    <p class="got" id="got"></p>
+    <div class="two">
+     <label class="fl"><span>Ad soyad</span><input id="ad" autocomplete="name"></label>
+     <label class="fl"><span>Hizmet</span><select id="hz"></select></label>
+    </div>
+    <div class="two">
+     <label class="fl"><span>Tarih</span><input id="tr" type="date"></label>
+     <label class="fl"><span>Saat</span><select id="sa"></select></label>
+    </div>
+    <label class="fl"><span id="exl"></span><select id="ex"></select></label>
+    <p class="err" id="er" role="alert"></p>
+    <button class="pill" type="submit">Randevuyu tamamla</button>
+    <button class="lnk" type="button" id="bk1">‹ Geri</button>
+   </div>
+   <div class="ok" id="ok" role="status"></div>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="w">
+  <div class="fn" id="fn"></div>
+  <div class="fc">
+   <div><h4>Hizmetler</h4><ul id="fsv"></ul></div>
+   <div><h4>Bilgi</h4><ul><li><a href="#paketler">Ücretler</a></li><li><a href="#surec">Süreç</a></li><li><a href="#sss">Sık sorulanlar</a></li></ul></div>
+   <div><h4 id="fbr"></h4><ul><li><a href="#uzman">Uzman</a></li><li><a href="#konum">Konum</a></li><li><a href="#randevu">Randevu</a></li></ul></div>
+   <div><h4>İletişim</h4><ul><li id="ftel"></li><li id="fdst"></li><li>KVKK aydınlatma metni</li></ul></div>
+  </div>
+  <div class="bt"><span id="fcp"></span><span id="fcity"></span></div>
+ </div>
+</footer>
+
+<nav class="mbar" aria-label="Hızlı iletişim">
+ <a id="mt" href="#"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>Ara</a>
+ <a id="mw" href="#"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4-1z"/></svg>WhatsApp</a>
+ <a class="go" href="#randevu"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Randevu al</a>
+</nav>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+
+/* ---------- çizimler (renkler sektör paletinden gelir) ---------- */
+const ART={
+psikolog:`<svg viewBox="0 0 560 560" aria-hidden="true">
+ <path d="M300 300V150a95 95 0 01190 0v150z" fill="var(--l)" opacity=".16"/>
+ <path d="M318 300V152a77 77 0 01154 0v148z" fill="var(--l)" opacity=".9"/>
+ <circle cx="420" cy="160" r="30" fill="var(--a)"/>
+ <path d="M318 248c40-26 70-14 98-30s50-10 56 0v82H318z" fill="var(--m)" opacity=".25"/>
+ <path d="M395 152v148M318 226h154" stroke="var(--m)" stroke-width="6" opacity=".35"/>
+ <rect x="0" y="420" width="560" height="140" fill="var(--d)" opacity=".35"/>
+ <ellipse cx="250" cy="470" rx="210" ry="34" fill="var(--a)" opacity=".35"/>
+ <g><rect x="92" y="246" width="230" height="170" rx="40" fill="var(--a)"/>
+ <rect x="70" y="300" width="60" height="140" rx="28" fill="var(--a)"/><rect x="290" y="300" width="60" height="140" rx="28" fill="var(--a)"/>
+ <rect x="70" y="300" width="60" height="140" rx="28" fill="#000" opacity=".08"/><rect x="290" y="300" width="60" height="140" rx="28" fill="#000" opacity=".08"/>
+ <rect x="116" y="352" width="190" height="62" rx="22" fill="#fff" opacity=".35"/>
+ <rect x="150" y="286" width="84" height="66" rx="20" fill="var(--l)" transform="rotate(-8 192 319)"/>
+ <path d="M96 440v26M324 440v26" stroke="var(--d)" stroke-width="10" stroke-linecap="round"/></g>
+ <g><rect x="392" y="336" width="96" height="12" rx="6" fill="var(--d)"/><path d="M406 348l-10 100M474 348l10 100" stroke="var(--d)" stroke-width="8" stroke-linecap="round"/>
+ <path d="M428 336v-62" stroke="var(--d)" stroke-width="5"/><path d="M402 278l26-50 26 50z" fill="var(--l)"/>
+ <rect x="456" y="310" width="22" height="26" rx="5" fill="#fff"/><path d="M478 318h6a6 6 0 010 12h-6" stroke="#fff" stroke-width="4" fill="none"/></g>
+ <g><path d="M30 440h56l-8 -56H38z" fill="var(--l)"/>
+ <path d="M58 386c-4-50-30-80-34-120M58 386c8-60 30-90 40-150M58 386c-20-40-40-50-46-62" stroke="var(--d)" stroke-width="4" fill="none"/>
+ <ellipse cx="24" cy="262" rx="14" ry="30" fill="var(--d)" transform="rotate(-20 24 262)"/><ellipse cx="96" cy="236" rx="14" ry="32" fill="var(--d)" transform="rotate(18 96 236)"/>
+ <ellipse cx="40" cy="316" rx="12" ry="26" fill="var(--d)" transform="rotate(-40 40 316)"/><ellipse cx="84" cy="300" rx="12" ry="26" fill="var(--d)" transform="rotate(35 84 300)"/>
+ <ellipse cx="12" cy="320" rx="10" ry="20" fill="var(--d)" transform="rotate(-60 12 320)"/></g>
+</svg>`,
+diyetisyen:`<svg viewBox="0 0 560 560" aria-hidden="true">
+ <circle cx="270" cy="290" r="178" fill="#000" opacity=".12"/>
+ <circle cx="262" cy="280" r="178" fill="#fff"/>
+ <circle cx="262" cy="280" r="138" fill="var(--l)"/>
+ <g fill="#7da848"><ellipse cx="210" cy="230" rx="58" ry="26" transform="rotate(-30 210 230)"/><ellipse cx="300" cy="210" rx="56" ry="24" transform="rotate(20 300 210)"/><ellipse cx="190" cy="320" rx="54" ry="24" transform="rotate(40 190 320)"/></g>
+ <g fill="#5d8a32"><ellipse cx="250" cy="260" rx="46" ry="20" transform="rotate(70 250 260)"/><ellipse cx="320" cy="300" rx="50" ry="20" transform="rotate(-50 320 300)"/></g>
+ <g><path d="M300 330a40 40 0 1080 0z" fill="#e2502f" transform="rotate(-20 340 330)"/><circle cx="235" cy="355" r="24" fill="#e2502f"/><circle cx="235" cy="355" r="13" fill="#f28a6b"/>
+ <circle cx="290" cy="245" r="20" fill="#e2502f"/><circle cx="290" cy="245" r="10" fill="#f28a6b"/></g>
+ <g transform="rotate(25 330 220)"><path d="M300 180c30-20 70 0 70 40s-40 60-70 40c-20-14-20-66 0-80z" fill="#5f7d2a"/><path d="M306 190c24-14 54 0 54 30s-30 46-54 30c-14-10-14-50 0-60z" fill="#c9d98a"/><circle cx="330" cy="222" r="15" fill="#8a5a2b"/></g>
+ <ellipse cx="200" cy="270" rx="26" ry="20" fill="#fff"/><ellipse cx="200" cy="270" rx="12" ry="10" fill="#f6b73c"/>
+ <g><rect x="470" y="110" width="22" height="320" rx="11" fill="var(--l)"/><path d="M481 110v-34" stroke="var(--l)" stroke-width="8" stroke-linecap="round"/><path d="M473 76v26M481 76v26M489 76v26" stroke="var(--l)" stroke-width="4"/></g>
+ <g><rect x="36" y="140" width="20" height="300" rx="10" fill="var(--l)"/><ellipse cx="46" cy="132" rx="20" ry="44" fill="var(--l)"/></g>
+ <g><circle cx="456" cy="470" r="44" fill="#e2502f"/><path d="M456 428c0-14 8-22 16-26" stroke="#5f3b1e" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="478" cy="410" rx="16" ry="8" fill="#7da848" transform="rotate(-25 478 410)"/><ellipse cx="440" cy="456" rx="10" ry="14" fill="#fff" opacity=".35"/></g>
+ <g><circle cx="90" cy="490" r="40" fill="#fff" opacity=".35"/><circle cx="90" cy="490" r="30" fill="#bfe3f2" opacity=".85"/></g>
+ <path d="M130 70c60-30 140-20 180 10s110 30 150 0" stroke="var(--a)" stroke-width="16" fill="none" stroke-linecap="round"/>
+ <path d="M150 64v14M190 56v12M230 56v14M270 64v12" stroke="var(--d)" stroke-width="3" opacity=".6" transform="translate(0 6)"/>
+</svg>`,
+fizyoterapist:`<svg viewBox="0 0 560 560" aria-hidden="true">
+ <rect x="0" y="380" width="560" height="180" fill="var(--d)" opacity=".3"/>
+ <path d="M60 470l360-40 100 30-360 46z" fill="var(--a)"/><path d="M60 470l100 36v12L60 482z" fill="#000" opacity=".18"/><path d="M160 506l360-46v12l-360 46z" fill="#000" opacity=".1"/>
+ <g><rect x="250" y="110" width="12" height="270" rx="6" fill="var(--l)" opacity=".7"/><rect x="200" y="372" width="112" height="16" rx="8" fill="var(--l)"/>
+ <g fill="#fff" id="vb"></g>
+ <path d="M256 120c22 50 22 80 0 120s-24 90 0 130" stroke="#fff" stroke-width="3" fill="none" opacity=".35"/>
+ ${Array.from({length:12},(_,i)=>{const y=126+i*21,x=256+Math.sin(i/11*Math.PI*1.6+.3)*18;return`<rect x="${x-24+i*.6}" y="${y}" width="${48-i*-1.2}" height="15" rx="6" fill="#fff"/><rect x="${x-34}" y="${y+4}" width="12" height="7" rx="3" fill="var(--l)"/><rect x="${x+24+i*1.2}" y="${y+4}" width="12" height="7" rx="3" fill="var(--l)"/>`}).join('')}
+ <path d="M226 112c10-30 50-30 60 0z" fill="#fff"/></g>
+ <g><rect x="360" y="300" width="150" height="66" rx="33" fill="var(--l)"/><path d="M392 300v66M424 300v66M456 300v66M488 300v66" stroke="var(--m)" stroke-width="5" opacity=".35"/><ellipse cx="510" cy="333" rx="16" ry="33" fill="#fff" opacity=".6"/></g>
+ <g><path d="M74 300a40 40 0 0180 0" stroke="var(--l)" stroke-width="14" fill="none"/><path d="M60 344c0-30 26-50 54-50s54 20 54 50-24 56-54 56-54-26-54-56z" fill="#fff"/><rect x="84" y="384" width="60" height="16" rx="6" fill="#fff"/></g>
+ <path d="M380 120c50-40 120-20 120 40s-70 90-110 60-30-80 10-90" stroke="var(--a)" stroke-width="12" fill="none" stroke-linecap="round"/>
+</svg>`
+};
+
+/* ---------- ikonlar ---------- */
+const IC={
+ chat:'<path d="M8 10h28v20H18l-8 6v-6H8z"/><path d="M15 18h14M15 24h9"/>',
+ heart:'<path d="M22 37S6 27 6 16a8 8 0 0116-3 8 8 0 0116 3c0 11-16 21-16 21z"/>',
+ users:'<circle cx="16" cy="15" r="6"/><circle cx="30" cy="17" r="5"/><path d="M5 36c1-7 5-11 11-11s10 4 11 11M27 27c6 0 10 3 11 9"/>',
+ teen:'<circle cx="22" cy="14" r="7"/><path d="M10 38c1-8 6-13 12-13s11 5 12 13"/><path d="M16 11c3-4 9-4 12 0"/>',
+ wave:'<path d="M5 22c4-8 8-8 12 0s8 8 12 0 8-8 12 0"/><path d="M5 31c4-6 8-6 12 0s8 6 12 0 8-6 12 0" opacity=".5"/><circle cx="22" cy="10" r="3" class="f"/>',
+ lock:'<rect x="10" y="19" width="24" height="18" rx="4"/><path d="M15 19v-5a7 7 0 0114 0v5M22 26v4"/>',
+ book:'<path d="M8 9h11a4 4 0 014 4v24a3 3 0 00-3-3H8zM36 9H25a4 4 0 00-4 4v24a3 3 0 013-3h12z"/>',
+ clock:'<circle cx="22" cy="22" r="15"/><path d="M22 13v9l6 4"/>',
+ video:'<rect x="5" y="12" width="24" height="20" rx="4"/><path d="M29 19l10-6v18l-10-6z"/>',
+ bell:'<path d="M12 30V20a10 10 0 0120 0v10l3 4H9zM18 37a4 4 0 008 0"/>',
+ link:'<path d="M18 26l8-8M15 21l-4 4a6 6 0 008 8l4-4M29 23l4-4a6 6 0 00-8-8l-4 4"/>',
+ scale:'<rect x="6" y="8" width="32" height="30" rx="6"/><path d="M14 18a8 8 0 0116 0M22 18l3-4"/>',
+ apple:'<path d="M22 14c-5-4-14-2-14 8 0 9 6 16 10 16 2 0 3-1 4-1s2 1 4 1c4 0 10-7 10-16 0-10-9-12-14-8z"/><path d="M22 14c0-4 2-7 6-8"/>',
+ run:'<circle cx="27" cy="8" r="4"/><path d="M14 20l7-6 6 5 6 1M21 14l-3 11 7 5-2 10M18 25l-7 9"/>',
+ baby:'<circle cx="22" cy="20" r="12"/><circle cx="18" cy="19" r="1.2" class="f"/><circle cx="26" cy="19" r="1.2" class="f"/><path d="M18 25c2 2 6 2 8 0M22 8c2-3 6-2 6 1"/>',
+ drop:'<path d="M22 6s12 13 12 21a12 12 0 01-24 0c0-8 12-21 12-21z"/><path d="M17 28a5 5 0 005 5"/>',
+ list:'<path d="M17 12h19M17 22h19M17 32h19"/><circle cx="10" cy="12" r="2"/><circle cx="10" cy="22" r="2"/><circle cx="10" cy="32" r="2"/>',
+ phone:'<rect x="13" y="5" width="18" height="34" rx="4"/><path d="M20 33h4"/>',
+ spine:'<rect x="16" y="5" width="12" height="6" rx="3"/><rect x="15" y="14" width="14" height="6" rx="3"/><rect x="16" y="23" width="13" height="6" rx="3"/><rect x="17" y="32" width="12" height="6" rx="3"/>',
+ knee:'<path d="M16 5c0 10 2 15 6 18s4 10 2 16M28 5c0 8-1 12-3 14"/><circle cx="22" cy="22" r="4" class="f"/>',
+ bolt:'<path d="M14 6v12a8 8 0 0016 0V6M22 26v12M15 38h14"/>',
+ posture:'<circle cx="22" cy="8" r="4"/><path d="M22 12v14M14 18h16M22 26l-6 12M22 26l6 12"/>',
+ hand:'<path d="M14 24V12a2.5 2.5 0 015 0v9-12a2.5 2.5 0 015 0v12-10a2.5 2.5 0 015 0v13a12 12 0 01-12 12c-5 0-8-3-11-8l-3-6a2.5 2.5 0 014-3z"/>',
+ home:'<path d="M6 21L22 8l16 13M11 18v19h22V18"/><path d="M19 37V27h6v10"/>',
+ doc:'<path d="M10 5h17l8 8v26H10z"/><path d="M26 5v9h9M16 23h14M16 30h10"/>',
+ check:'<circle cx="22" cy="22" r="15"/><path d="M15 22l5 5 9-10"/>'
+};
+const ico=(k,s=44)=>`<svg viewBox="0 0 44 44" aria-hidden="true">${IC[k]||IC.check}</svg>`;
+
+/* ---------- sektör içerikleri: yeni müşteri = sadece bu bloğu düzenle ---------- */
+const S={
+psikolog:{
+ label:'Psikolog',brand:'Elif Kaya Psikoloji',mono:'EK',
+ color:{d:'#1b2a44',m:'#2f4b78',l:'#f3eee6',a:'#f0a46c',ai:'#1d1d1f',h:'#2f5ea8'},
+ tel:'0216 555 08 31',wa:'902165550831',city:'Kadıköy',dist:'Kadıköy / İstanbul',
+ rib:'İlk 15 dakikalık tanışma görüşmesi ücretsiz.',
+ hero:{h1:'Konuşmak iyi gelir.',sub:'Kaygı, ilişkiler ve zor dönemler için bireysel terapi.',tag:"Yargılanmadan anlatabileceğiniz, sizin hızınızda ilerleyen bir alan. Kadıköy'deki ofiste ya da online.",chips:['Yüz yüze ve online','50 dakikalık seanslar','Gizlilik esastır'],alt:'Pencere önünde koltuk, lambalı sehpa ve saksı bitkisi olan sakin bir terapi odası çizimi'},
+ big:{h2:'Online terapi.',sub:'Aynı özen. Evinizin sessizliğinde.',cta:'Online seans al',facts:[['50 dk','görüntülü seans'],['Şifreli','görüşme bağlantısı'],['2.200 ₺','seans ücreti']]},
+ tiles:[['chat','Bireysel terapi.','Kaygı, stres, özgüven.','2.500 ₺ · 50 dakika',1],['users','Çift terapisi.','İletişimi yeniden kurmak için.','3.200 ₺ · 75 dakika'],['teen','Ergen danışmanlığı.','13–18 yaş, aile görüşmesiyle.','2.500 ₺ · 50 dakika'],['wave','Kaygı ve panik.','Bilişsel davranışçı terapiyle adım adım.','Değerlendirme seansıyla başlar',1]],
+ pk:{h:'Size uygun süreç.',q1:'Konu',opts:['Kaygı ve stres','İlişki sorunları','Depresif duygu durum','Yas ve kayıp','Özgüven','Diğer'],modes:[['Yüz yüze',1],['Online',.88]],unit:'seans',gift:'İlk 15 dk tanışma ücretsiz',
+  list:[['Tek seans','Önce tanışmak, tek bir konuyu konuşmak isteyenler için.',1,2500,[['Esnek','Dilediğiniz zaman tek seans'],['Ön değerlendirme','İlk seansta hedefler belirlenir']]],
+        ['4 seanslık paket','Haftalık, düzenli ilerlemek isteyenler için.',4,9000,[['%10 avantajlı','Tek tek almaya göre'],['Sabit gün ve saat','Yeriniz her hafta ayrılır']]],
+        ['8 seanslık süreç','Kalıcı değişim için yapılandırılmış program.',8,17000,[['%15 avantajlı','Tek tek almaya göre'],['Ara değerlendirme','4. seansta ilerleme özeti']]]],
+  promise:['Size uygun değilsek söyleriz.','Konunuz başka bir uzmanlık gerektiriyorsa sizi doğru kişiye yönlendiririz.']},
+ steps:{h:'Nasıl ilerliyoruz.',l:'İlk adım her zaman kısa bir tanışma. Devam edip etmemek tamamen sizin kararınız.',
+  list:[['Tanışma','Telefonda ya da online 15 dakika. Beklentinizi dinleriz.','Ücretsiz'],['Değerlendirme','İlk seansta geçmişinizi ve hedeflerinizi konuşuruz.','50 dakika'],['Düzenli seanslar','Genellikle haftada bir, aynı gün ve saatte.','Yüz yüze veya online'],['Kapanış','Hedeflere ulaşınca seans aralıkları açılır, takip görüşmesi yapılır.','Size göre']]},
+ pro:{name:'Uzm. Klinik Psk. Elif Kaya',title:'Yetişkin ve ergen terapisi',about:'Yetişkinler ve ergenlerle kaygı, ilişki sorunları ve yaşam geçişleri üzerine çalışıyorum. Seanslarda bilişsel davranışçı terapi ve şema terapi yaklaşımlarını kullanıyor, her danışanla ortak hedefler belirleyerek ilerliyorum.',
+  edu:[['Lisans','Psikoloji'],['Yüksek lisans','Klinik psikoloji'],['Terapi eğitimi','Bilişsel davranışçı terapi'],['Terapi eğitimi','Şema terapi']]},
+ why:{h:'Neden burası.',list:[['lock','Gizlilik önce gelir.','Konuştuklarınız oda dışına çıkmaz. Kayıtlar KVKK kapsamında korunur.'],['book','Bilimsel yöntemler.','Etkinliği araştırmalarla gösterilmiş terapi yaklaşımları.',1],['clock','Akşam ve cumartesi.','İşten sonra 20:00\'ye kadar, cumartesi 16:00\'ya kadar seans.'],['video','Online seçeneği.','Şehir dışında ya da yoğunsanız görüntülü görüşme.',1],['bell','Seans hatırlatma.','Bir gün önce SMS ile hatırlatma gelir.'],['link','Yönlendirme ağı.','Gerektiğinde psikiyatri ile iş birliği yapılır.',1]]},
+ faq:[['Psikolog ile psikiyatrist arasındaki fark nedir?','Psikiyatrist tıp doktorudur ve ilaç yazabilir. Psikolog ise terapi yöntemleriyle çalışır, ilaç yazmaz. Gerektiğinde iki uzman birlikte çalışır.'],['Terapi kaç seans sürer?','Konuya göre değişir. Belirli bir sorun için çoğu zaman 8–12 seans yeterli olur; ilk değerlendirmede birlikte bir tahmin yaparız.'],['Online terapi yüz yüze kadar etkili mi?','Pek çok konu için evet. Sessiz ve rahat konuşabileceğiniz bir ortam ile iyi bir internet bağlantısı yeterlidir.'],['Söylediklerim gizli kalır mı?','Evet. Gizlilik meslek etiğinin temelidir. Yalnızca sizin ya da başkasının hayatının tehlikede olduğu durumlar yasal istisnadır.'],['Randevumu iptal edebilir miyim?','Seanstan 24 saat öncesine kadar ücretsiz iptal veya erteleme yapabilirsiniz.']],
+ loc:{h:"Kadıköy'de.<br>Ya da ekranınızda.",l:"Moda'da sakin bir binada, sessiz bir oda. Şehir dışındaysanız online görüşüyoruz.",addr:'Örnek Sok. No: 8, Daire 3\nCaferağa Mah., Kadıköy / İstanbul',map:'Caferağa Kadıköy İstanbul',near:['Kadıköy','Üsküdar','Ataşehir','Maltepe','Online: Türkiye geneli']},
+ hours:[['10:00','20:00'],['10:00','20:00'],['10:00','20:00'],['10:00','20:00'],['10:00','20:00'],['10:00','16:00'],null],
+ form:{s1:'Telefon ve konu',note:'Ne için destek almak istersiniz? (isteğe bağlı)',ph:'Paylaşmak istemezseniz boş bırakabilirsiniz.',svc:['Ücretsiz tanışma görüşmesi','Bireysel terapi','Çift terapisi','Ergen danışmanlığı'],ex:['Görüşme şekli',['Yüz yüze','Online']]},
+ foot:['Bu site tıbbi tanı veya tedavi yerine geçmez.'],warn:'Kendinize ya da başkasına zarar verme düşünceniz varsa hemen 112 Acil Çağrı Merkezi\'ni arayın.'
+},
+diyetisyen:{
+ label:'Diyetisyen',brand:'Selin Arslan Beslenme',mono:'SA',
+ color:{d:'#26391c',m:'#3f5f2b',l:'#f4f0e3',a:'#f2b544',ai:'#1d1d1f',h:'#3c6a1f'},
+ tel:'0216 555 04 62',wa:'902165550462',city:'Ataşehir',dist:'Ataşehir / İstanbul',
+ rib:'İlk görüşmede vücut analizi ücretsiz.',
+ hero:{h1:'Diyet değil, düzen.',sub:'Size göre hazırlanan, sürdürülebilir beslenme planı.',tag:"Sevdiğiniz yemeklerden vazgeçmeden kilo verin, enerjinizi geri kazanın. Ataşehir'deki ofiste ya da online.",chips:['Vücut analizi','Haftalık takip','Yasak listesi yok'],alt:'Salata, avokado, domates ve yumurtalı bir tabak, yanında elma, su bardağı ve mezura çizimi'},
+ big:{h2:'Online diyet.',sub:'Mutfağınızdan çıkmadan takip.',cta:'Online başla',facts:[['Haftalık','görüntülü kontrol'],['Her gün','öğün fotoğrafına geri dönüş'],['1.500 ₺','takip görüşmesi']]},
+ tiles:[['scale','Kilo yönetimi.','Yavaş, sağlam ve kalıcı.','İlk görüşme 2.000 ₺',1],['run','Sporcu beslenmesi.','Performans ve toparlanma için.','Antrenman takvimine göre plan'],['baby','Hamilelik ve emzirme.','İki kişilik değil, iki kat özenli.','Hekiminizle uyumlu plan'],['drop','İnsülin direnci.','Kan şekerini dengeleyen öğün düzeni.','Kan tahliline göre plan',1]],
+ pk:{h:'Hedefinize uygun program.',q1:'Hedef',opts:['Kilo vermek','Kilo almak','Sağlıklı beslenmek','Sporcu beslenmesi','İnsülin direnci','Hamilelik dönemi'],modes:[['Yüz yüze',1],['Online',.9]],unit:'ay',gift:'İlk vücut analizi ücretsiz',
+  list:[['Başlangıç','Önce denemek, düzeni oturtmak isteyenler için.',1,4500,[['Vücut analizi','Yağ, kas ve su oranı'],['Kişisel plan','Sevdiğiniz besinlerle']]],
+        ['3 aylık program','Kilo vermek ve alışkanlık kazanmak için.',3,11500,[['Haftalık takip','Ölçüm ve plan güncelleme'],['WhatsApp desteği','Hafta içi her gün']]],
+        ['6 aylık program','Hedefe ulaşıp kiloyu korumak için.',6,21000,[['Koruma dönemi','Verilen kiloyu korumaya geçiş'],['Tarif kitapçığı','Plana uygun 40 tarif']]]],
+  promise:['Aç kalmadan. Yasak listesi olmadan.','Plan sizin hayatınıza uyar; uymazsa birlikte değiştiririz.']},
+ steps:{h:'Nasıl ilerliyoruz.',l:'Hazır liste yok. Planınız sizin yaşamınıza, damak tadınıza ve tahlillerinize göre yazılır.',
+  list:[['Ön görüşme','Hedefinizi, iş ve uyku düzeninizi konuşuruz.','15 dakika, ücretsiz'],['Analiz','Vücut analizi yapılır, varsa kan tahliliniz incelenir.','İlk görüşmede'],['Kişisel plan','Sevdiğiniz yemeklerle, öğün öğün yazılmış plan.','2 gün içinde'],['Haftalık takip','Ölçüm, soru-cevap ve plan güncellemesi.','Yüz yüze veya online']]},
+ pro:{name:'Dyt. Selin Arslan',title:'Kilo yönetimi ve sporcu beslenmesi',about:'Kilo yönetimi, insülin direnci ve sporcu beslenmesi üzerine çalışıyorum. Yasak listeleri yerine, hayatınıza uyan ve uzun süre devam ettirebileceğiniz bir düzen kurmayı hedefliyorum.',
+  edu:[['Lisans','Beslenme ve diyetetik'],['Yüksek lisans','Klinik beslenme'],['Sertifika','Sporcu beslenmesi'],['Sertifika','Çocuk ve ergen beslenmesi']]},
+ why:{h:'Neden burası.',list:[['list','Yasak listesi yok.','Sevdiğiniz yemekler planın içinde, miktarı ve zamanı ayarlanır.'],['doc','Tahlile göre plan.','Kan değerleriniz varsa plan onlara göre yazılır.',1],['scale','Her hafta ölçüm.','Yağ, kas ve su oranı takip edilir; sadece tartıya bakılmaz.'],['apple','Tarifler.','Plana uygun, 20 dakikada hazırlanan tarifler.',1],['chat','WhatsApp desteği.','Restoranda, tatilde ya da davette ne yiyeceğinizi sorun.'],['clock','Esnek saatler.','Cumartesi ve akşam görüşme imkânı.',1]]},
+ faq:[['İlk görüşmede ne oluyor?','Yeme alışkanlıklarınızı ve hedefinizi konuşuyor, vücut analizi yapıyoruz. Planınız 2 gün içinde size iletilir.'],['Kan tahlili gerekli mi?','Zorunlu değil ama önerilir. Son 3 ay içindeki tahlilleriniz varsa ilk görüşmeye getirin.'],['Haftada kaç kilo verilir?','Sağlıklı hız genellikle haftada 0,5–1 kilodur. Daha hızlı kayıplar çoğunlukla kas ve su kaybıdır.'],['Online takip nasıl oluyor?','Haftalık görüntülü görüşme yapıyoruz. Ölçümleri evdeki tartıyla siz alıyorsunuz, öğün fotoğraflarına her gün dönüş yapıyoruz.'],['Program bitince kilo geri gelir mi?','Programın son bölümü kiloyu korumaya ayrılır. Amaç, diyeti bitirmek değil yeni düzeni sürdürmektir.']],
+ loc:{h:"Ataşehir'de.<br>Ya da online.",l:'Metroya 5 dakika yürüme mesafesinde. Şehir dışından online danışanlarımız da var.',addr:'Örnek Cad. No: 21, Kat 4\nAtatürk Mah., Ataşehir / İstanbul',map:'Atatürk Mahallesi Ataşehir İstanbul',near:['Ataşehir','Kadıköy','Ümraniye','Maltepe','Online: Türkiye geneli']},
+ hours:[['09:00','19:00'],['09:00','19:00'],['09:00','19:00'],['09:00','19:00'],['09:00','19:00'],['10:00','15:00'],null],
+ form:{s1:'Telefon ve hedef',note:'Boy, kilo ve hedefiniz (isteğe bağlı)',ph:'Örneğin 1,68 m, 78 kg, 8 kilo vermek istiyorum',svc:['Ücretsiz vücut analizi','İlk görüşme','Takip görüşmesi','Online diyet'],ex:['Görüşme şekli',['Yüz yüze','Online']]},
+ foot:['Kronik hastalığı, gebeliği veya ilaç kullanımı olanlar plan öncesinde hekimine danışmalıdır.'],warn:''
+},
+fizyoterapist:{
+ label:'Fizyoterapist',brand:'Hareket Fizyoterapi',mono:'MY',
+ color:{d:'#0d2c4f',m:'#145c9e',l:'#eef3f8',a:'#c8e64b',ai:'#0d2c4f',h:'#145c9e'},
+ tel:'0212 555 09 74',wa:'902125550974',city:'Bakırköy',dist:'Bakırköy / İstanbul',
+ rib:'İlk değerlendirmede postür analizi ücretsiz.',
+ hero:{h1:'Ağrısız hareket.',sub:'Bel, boyun ve spor yaralanmalarında birebir fizyoterapi.',tag:"Her seans 45–60 dakika, baştan sona aynı fizyoterapistle. Bakırköy'deki klinikte ya da evinizde.",chips:['Birebir seans','Manuel terapi','Evde fizyoterapi'],alt:'Omurga modeli, egzersiz matı, köpük rulo, kettlebell ve direnç bandı çizimi'},
+ big:{h2:'Evde fizyoterapi.',sub:'Ekipmanla birlikte kapınızdayız.',cta:'Ev ziyareti iste',facts:[['Ekipmanlı','ev ziyareti'],['Ameliyat','sonrası rehabilitasyon'],['2.400 ₺','ev seansı ücreti']]},
+ tiles:[['spine','Bel ve boyun.','Fıtık ve düzleşmede ağrısız günler.','1.800 ₺ · 50 dakika',1],['run','Spor yaralanmaları.','Sahaya güvenle dönüş.','Kişisel dönüş planı'],['knee','Ameliyat sonrası.','Diz, omuz ve kalçada rehabilitasyon.','Hekiminizle koordineli'],['posture','Postür ve skolyoz.','Klinik pilatesle dik duruş.','Postür analizi ücretsiz',1]],
+ pk:{h:'Tedavinize uygun paket.',q1:'Şikâyet',opts:['Bel ağrısı','Boyun ağrısı','Diz ağrısı','Omuz ağrısı','Spor yaralanması','Ameliyat sonrası'],modes:[['Klinikte',1],['Evde',1.33]],unit:'seans',gift:'Postür analizi ücretsiz',
+  list:[['Tek seans','Değerlendirme ve tek bir şikâyet için.',1,1800,[['Değerlendirme','Hareket açıklığı ve kas testi'],['Ev programı','Kişisel egzersiz listesi']]],
+        ['10 seanslık paket','Çoğu bel, boyun ve eklem şikâyeti için.',10,16000,[['Tedavi planı','Hedef ve süre baştan belli'],['Manuel terapi','Her seansta birebir']]],
+        ['20 seanslık program','Ameliyat sonrası ve uzun süreli rehabilitasyon.',20,30000,[['Tam süreç','Ameliyattan spora dönüşe'],['Ara ölçüm','Her 5 seansta bir']]]],
+  promise:['Her seans birebir.','Aynı anda tek danışan. Cihaza bağlayıp bırakmıyoruz.']},
+ steps:{h:'Nasıl ilerliyoruz.',l:'Önce ağrının nedenini buluyoruz, sonra hedefi ve süresi belli bir planla ilerliyoruz.',
+  list:[['Değerlendirme','Hareket, kuvvet ve postür testleri; varsa MR ve raporlar incelenir.','45 dakika'],['Tedavi planı','Kaç seans, hangi yöntem, ne zaman sonuç; baştan konuşulur.','İlk seansta'],['Seanslar','Manuel terapi, egzersiz ve gerektiğinde bantlama.','Haftada 2–3'],['Ev programı','Seans aralarında yapacağınız egzersizler ve kontrol.','Videolu anlatım']]},
+ pro:{name:'Fzt. Mert Yılmaz',title:'Ortopedik ve sporcu rehabilitasyonu',about:'Bel ve boyun problemleri, spor yaralanmaları ve ameliyat sonrası rehabilitasyon üzerine çalışıyorum. Her seansı birebir yapıyor, tedaviyi ev egzersizleriyle destekleyerek kalıcı sonuç hedefliyorum.',
+  edu:[['Lisans','Fizyoterapi ve rehabilitasyon'],['Sertifika','Manuel terapi'],['Sertifika','Kinesio bantlama'],['Eğitmenlik','Klinik pilates']]},
+ why:{h:'Neden burası.',list:[['hand','Birebir seans.','Seans boyunca fizyoterapistiniz yanınızda, aynı anda tek danışan.'],['spine','Önce neden.','Ağrının kaynağı bulunmadan tedaviye başlanmaz.',1],['home','Evde hizmet.','Ameliyat sonrası ya da hareket kısıtlılığında ev ziyareti.'],['phone','Ev programı.','Egzersizleriniz videolu olarak telefonunuza gönderilir.',1],['doc','Hekimle iletişim.','Raporunuz ve MR\'ınız incelenir, gerektiğinde hekiminizle görüşülür.'],['clock','Erken ve geç saat.','Hafta içi 08:30–20:00, cumartesi de açık.',1]]},
+ faq:[['Doktor raporu gerekli mi?','Tanınız varsa raporunuzu ve görüntülemelerinizi getirmeniz tedaviyi hızlandırır. Değerlendirmeye rapor olmadan da gelebilirsiniz; gerekirse hekime yönlendiririz.'],['Kaç seans gerekir?','Şikâyete göre değişir. Bel ve boyun ağrılarında çoğu zaman 8–12 seans, ameliyat sonrasında daha uzun bir süreç planlanır.'],['Özel sağlık sigortası geçerli mi?','Anlaşmalı sigorta şirketleri için bizi arayın. Faturanızla sigortanıza geri ödeme başvurusu yapabilirsiniz.'],['Seansa ne giymeliyim?','Rahat bir eşofman ve tişört yeterli. Değişiklik için soyunma odası var.'],['Evde fizyoterapi hangi bölgelerde?','Bakırköy, Bahçelievler, Zeytinburnu, Yeşilköy ve Florya. Diğer ilçeler için arayın.']],
+ loc:{h:"Bakırköy'de.<br>Ya da evinizde.",l:"Marmaray'a 4 dakika yürüme mesafesinde, asansörlü ve engelli erişimine uygun klinik.",addr:'Örnek Sok. No: 5, Kat 2\nZeytinlik Mah., Bakırköy / İstanbul',map:'Zeytinlik Bakırköy İstanbul',near:['Bakırköy','Bahçelievler','Zeytinburnu','Yeşilköy','Florya']},
+ hours:[['08:30','20:00'],['08:30','20:00'],['08:30','20:00'],['08:30','20:00'],['08:30','20:00'],['09:00','17:00'],null],
+ form:{s1:'Telefon ve şikâyet',note:'Şikâyetiniz (isteğe bağlı)',ph:'Örneğin sağ dizim 3 haftadır ağrıyor',svc:['Ücretsiz postür analizi','Değerlendirme seansı','Fizyoterapi seansı','Evde fizyoterapi'],ex:['Seans yeri',['Klinikte','Evde']]},
+ foot:['Fizyoterapi, hekim tanısı ve yönlendirmesi doğrultusunda uygulanır.'],warn:''
+}
+};
+const KEYS=Object.keys(S);
+
+/* ---------- yardımcılar ---------- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>(Math.round(n/100)*100).toLocaleString('tr-TR')+' ₺';
+const p2=n=>String(n).padStart(2,'0'),ymd=t=>t.getFullYear()+'-'+p2(t.getMonth()+1)+'-'+p2(t.getDate());
+const DAYS=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];
+const opts=(a,v)=>a.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('');
+let cur='psikolog',mode=0,step=1,noteTouched=false,C=S[cur];
+
+/* ---------- çiz ---------- */
+function render(k){
+ cur=k;C=S[k];mode=0;noteTouched=false;
+ const r=document.documentElement.style;for(const [n,v] of Object.entries(C.color))r.setProperty('--'+n,v);
+ document.title=C.brand+' · demo';
+ $('seg').innerHTML=KEYS.map(x=>`<button type="button" data-k="${x}" aria-pressed="${x===k}">${S[x].label}</button>`).join('');
+ $('lg').textContent=C.mono;$('brand').textContent=C.brand;
+ const tel='tel:+'+C.wa,wa='https://wa.me/'+C.wa;
+ for(const id of['tel1','mt'])$(id).href=tel;$('tel1').textContent=C.tel;
+ for(const id of['wa1','mw'])$(id).href=wa;
+ $('rib').textContent=C.rib;
+ const H=C.hero;$('h1').textContent=H.h1;$('hsub').textContent=H.sub;$('htag').textContent=H.tag;
+ $('chips').innerHTML=H.chips.map(c=>`<li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7"/></svg>${esc(c)}</li>`).join('');
+ $('art').innerHTML=ART[k];$('art').setAttribute('aria-label',H.alt);
+ const B=C.big;$('bh').textContent=B.h2;$('bsub').textContent=B.sub;$('bcta').textContent=B.cta;
+ $('facts').innerHTML=B.facts.map(f=>`<div><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
+ $('tiles').innerHTML=C.tiles.map(t=>`<article class="tile${t[4]?' dk':''}">${ico(t[0])}<h2>${esc(t[1])}</h2><p class="sub">${esc(t[2])}</p><p class="price">${esc(t[3])}</p><div class="ctas"><a class="pill" href="#randevu" data-svc="${esc(t[1].replace('.',''))}">Randevu al</a><a class="more" href="#paketler">Ücretler</a></div></article>`).join('');
+ const P=C.pk;$('ph').textContent=P.h;$('q1l').textContent=P.q1;$('q1').innerHTML=opts(P.opts,P.opts[0]);
+ $('prb').textContent=P.promise[0];$('prs').textContent=' '+P.promise[1];
+ $('sh').textContent=C.steps.h;$('sl').textContent=C.steps.l;
+ $('steps').innerHTML=C.steps.list.map(s=>`<li><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><small>${esc(s[2])}</small></li>`).join('');
+ $('mono').textContent=C.mono;$('pn').textContent=C.pro.name;$('pt').textContent=C.pro.title;$('pa').textContent=C.pro.about;
+ $('edu').innerHTML=C.pro.edu.map(e=>`<li><b>${esc(e[0])}</b>${esc(e[1])}</li>`).join('');
+ $('wh').textContent=C.why.h;
+ $('rail').innerHTML=C.why.list.map(c=>`<div class="card${c[3]?' dk':''}">${ico(c[0])}<h3>${esc(c[1])}</h3><p>${esc(c[2])}</p></div>`).join('');$('rail').scrollLeft=0;
+ $('qa').innerHTML=C.faq.map((f,i)=>`<details${i?'':' open'}><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
+ const L=C.loc;$('lh').innerHTML=L.h;$('ll').textContent=L.l;$('addr').textContent=L.addr;
+ $('map').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(L.map);
+ $('tel2').textContent=C.tel;$('near').innerHTML=L.near.map(n=>`<span>${esc(n)}</span>`).join('');
+ const td=(new Date().getDay()+6)%7;
+ $('hrs').innerHTML=C.hours.map((h,i)=>`<tr${i===td?' class="now"':''}><td>${DAYS[i]}</td><td>${h?h[0]+'–'+h[1]:'Kapalı'}</td></tr>`).join('');
+ const F=C.form;$('ntl').textContent=F.note;$('nt').placeholder=F.ph;$('nt').value='';
+ $('hz').innerHTML=opts(F.svc,F.svc[0]);$('exl').textContent=F.ex[0];$('ex').innerHTML=opts(F.ex[1],F.ex[1][0]);
+ $('fn').innerHTML=(C.warn?`<p class="warn">${esc(C.warn)}</p>`:'')+C.foot.map(f=>`<p>${esc(f)}</p>`).join('')+'<p>Bu site bir demo tasarımıdır. Kişi ve kurum adları, adres, telefon, eğitim bilgileri ve ücretler örnektir.</p>';
+ $('fsv').innerHTML=C.tiles.map(t=>`<li><a href="#hizmetler">${esc(t[1].replace('.',''))}</a></li>`).join('');
+ $('fbr').textContent=C.brand;$('ftel').textContent=C.tel;$('fdst').textContent=C.dist;
+ $('fcp').textContent='© 2026 '+C.brand+'. Demo site.';$('fcity').textContent=C.dist;
+ $('ok').classList.remove('on');toStep(1);slots();pk();
+}
+
+/* ---------- paketler ---------- */
+function pk(){
+ const P=C.pk,m=P.modes[mode];
+ $('mode').innerHTML=P.modes.map((x,i)=>`<button type="button" data-m="${i}" aria-pressed="${i===mode}">${esc(x[0])}</button>`).join('');
+ $('code').textContent=`${$('q1').value} · ${m[0]}`;
+ $('cols').innerHTML=P.list.map((g,i)=>{const tot=g[3]*m[1];return`<div class="col${i===1?' pop':''}"><span class="badge">${i===1?'En çok tercih edilen':''}</span><h3>${esc(g[0])}</h3><p class="for">${esc(g[1])}</p><p class="amt">${fmt(tot)}</p><p class="per">${g[2]>1?`${g[2]} ${P.unit} · ${P.unit} başı ${fmt(tot/g[2])}`:'tek '+P.unit}</p><span class="gift">${esc(P.gift)}</span><ul>${g[4].map(x=>`<li><b>${esc(x[0])}</b>${esc(x[1])}</li>`).join('')}</ul><a class="pill${i===1?'':' o'}" href="#randevu" data-g="${esc(g[0])}">Bu paketi seç</a></div>`}).join('');
+ if(!noteTouched)$('nt').value='';
+}
+
+/* ---------- randevu ---------- */
+function slots(){
+ const v=$('tr').value;if(!v)return;
+ const h=C.hours[(new Date(v+'T12:00').getDay()+6)%7];
+ const a=[];if(h){for(let t=Math.ceil(+h[0].slice(0,2)+(+h[0].slice(3)/60));t<+h[1].slice(0,2);t++)a.push(p2(t)+':00')}
+ $('sa').innerHTML=a.length?a.map(x=>`<option${x==='11:00'?' selected':''}>${x}</option>`).join(''):'<option value="">Bu gün kapalıyız</option>';
+}
+const bk=$('bk');
+function toStep(n){step=n;bk.classList.toggle('s2',n===2);$('s1l').innerHTML=n===1?`<b>1. ${esc(C.form.s1)}</b>`:`1. ${esc(C.form.s1)}`;$('s2l').innerHTML=n===2?'<b>2. Gün ve saat</b>':'2. Gün ve saat'}
+
+/* ---------- olaylar ---------- */
+const nav=$('nav'),mb=$('mb');
+mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');mb.setAttribute('aria-expanded',false)}});
+$('seg').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b&&b.dataset.k!==cur){render(b.dataset.k);history.replaceState(null,'','#'+b.dataset.k);snap()}});
+$('q1').addEventListener('change',pk);
+$('mode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){mode=+b.dataset.m;pk();$('ex').selectedIndex=Math.min(mode,$('ex').options.length-1)}});
+$('cols').addEventListener('click',e=>{const a=e.target.closest('[data-g]');if(a){$('nt').value=`${$('q1').value}, ${a.dataset.g.toLowerCase()} (${C.pk.modes[mode][0].toLowerCase()})`;noteTouched=true;$('ex').selectedIndex=Math.min(mode,$('ex').options.length-1)}});
+$('tiles').addEventListener('click',e=>{const a=e.target.closest('[data-svc]');if(a){const o=[...$('hz').options].find(o=>o.text.toLowerCase().includes(a.dataset.svc.toLowerCase().split(' ')[0]));if(o)$('hz').value=o.text}});
+const rail=$('rail');
+const go=d=>rail.scrollBy({left:d*(rail.firstElementChild.offsetWidth+20),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+$('pv').addEventListener('click',()=>go(-1));$('nx').addEventListener('click',()=>go(1));
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+$('nt').addEventListener('input',()=>{noteTouched=true});
+$('tr').addEventListener('change',slots);
+$('go2').addEventListener('click',()=>{
+ const tl=$('tl').value.replace(/\D/g,'');
+ if(tl.length<10){$('er1').textContent='Geçerli bir telefon numarası girin.';$('tl').focus();return}
+ $('er1').textContent='';
+ $('got').textContent='Numaranızı aldık. İsterseniz burada bırakın, sizi arayıp uygun saati birlikte belirleyelim; ya da gün ve saat seçip yerinizi şimdi ayırın.';
+ toStep(2);$('ad').focus();snap();
+});
+$('tl').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('go2').click()}});
+$('bk1').addEventListener('click',()=>{toStep(1);snap()});
+bk.addEventListener('submit',e=>{
+ e.preventDefault();$('ok').classList.remove('on');
+ if(step!==2){$('go2').click();return}
+ const ad=$('ad').value.trim();
+ if(!ad){$('er').textContent='Adınızı girin, sizi nasıl karşılayacağımızı bilelim.';$('ad').focus();return}
+ if(!$('sa').value){$('er').textContent='Bu gün kapalıyız, başka bir gün seçin.';return}
+ $('er').textContent='';
+ const d=new Date($('tr').value+'T12:00').toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long'});
+ $('ok').textContent=`Teşekkürler ${ad.split(' ')[0]}. ${d}, saat ${$('sa').value} için ${$('hz').value} (${$('ex').value.toLowerCase()}) talebiniz alındı. Onay için sizi arayacağız. (Demo: talep gönderilmedi.)`;
+ $('ok').classList.add('on');
+ for(const id of['tl','nt','ad'])$(id).value='';noteTouched=false;
+});
+
+/* ---------- açılış: tarih, sektör (#diyetisyen gibi), kaydedilmiş form ---------- */
+const t=new Date();t.setDate(t.getDate()+1);if(t.getDay()===0)t.setDate(t.getDate()+1);
+$('tr').min=ymd(new Date());$('tr').value=ymd(t);
+const FIELDS=['tl','nt','ad','hz','tr','sa','ex','q1'];
+const hot=window.claude?.hot;
+function snap(){hot?.snapshot?.(()=>({k:cur,mode,step,noteTouched,f:Object.fromEntries(FIELDS.map(i=>[i,$(i).value]))}))}
+document.addEventListener('input',snap,true);document.addEventListener('change',snap,true);
+function start(d){
+ const h=location.hash.slice(1);
+ render(S[d?.k]?d.k:S[h]?h:'psikolog');
+ if(d?.f){mode=d.mode|0;noteTouched=!!d.noteTouched;for(const i of FIELDS)if(d.f[i]!=null){$(i).value=d.f[i];if(i==='tr')slots();if(i==='q1')pk()}pk();if(d.f.nt!=null)$('nt').value=d.f.nt;if(d.step===2)toStep(2)}
+}
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(S[h]&&h!==cur){render(h);snap()}});
+hot?.ready?hot.ready(start):start(hot?.data??null);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <defs>
+    <linearGradient id="tk-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e9e1d6"/>
+      <stop offset="100%" stop-color="#c8d5cd"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="bg-backdrop" width="800" height="800" fill="url(#tk-bg)"/>
+  <circle cx="400" cy="390" r="240" fill="#ffffff" opacity="0.45"/>
+
+  <rect x="130" y="545" width="540" height="24" rx="12" fill="#2b2546"/>
+  <rect x="175" y="475" width="110" height="70" rx="6" fill="#f4efe8" stroke="#ddd5ca" stroke-width="3"/>
+  <rect x="185" y="455" width="95" height="22" rx="4" fill="#dcc6dc"/>
+
+  <g id="fg-resting">
+    <path d="M320 545 C320 435 375 395 450 395 C525 395 570 435 570 545 Z" fill="#d97d65"/>
+    <circle cx="445" cy="335" r="46" fill="#e5b393"/>
+    <path d="M399 330 C399 282 491 282 491 330 Z" fill="#1b1a1f"/>
+  </g>
+
+  <g id="fg-renewal">
+    <path d="M595 545 Q610 445 645 390" fill="none" stroke="#3e6b65" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="645" cy="375" r="24" fill="#f2b544"/>
+    <circle cx="615" cy="360" r="14" fill="#ffffff"/>
+    <circle cx="675" cy="360" r="14" fill="#ffffff"/>
+    <circle cx="645" cy="335" r="14" fill="#ffffff"/>
+  </g>
+</svg>

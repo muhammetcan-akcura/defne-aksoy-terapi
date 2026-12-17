@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Psikolog demo: Defne Aksoy</title>
+<meta name="claude:search" content="Türk bir klinik psikolog için kişisel marka tarzında demo web sitesi. Renkli slaytlı açılış, yatay kayan konu kartları, podcast bölümleri, hizmet ve ücretler, online atölye, randevu formu ve haftalık mektup kaydı içerir. Kırık beyaz zemin, yüzen oval menü, keskin serif başlıklar, siyah oval butonlar, mor, lila, adaçayı ve pembe renk alanları; terapist sitesi, psikolog web sitesi şablonu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4efe8;--ink:#1b1a1f;--mute:#5f5b62;--line:#ddd5ca;--ind:#2b2546;--lil:#dcc6dc;--sage:#c8d5cd;--pink:#f2d6d3;--sun:#f2b544}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,-apple-system,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{margin:0;font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.08}
+h2{font-size:clamp(32px,4vw,48px)}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+.w{max-width:1240px;margin:0 auto;padding-inline:max(20px,3.5vw)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;background:var(--ink);color:#fff;font-weight:500;font-size:15px;border:0;cursor:pointer;text-decoration:none;transition:transform .15s}
+.pill:hover{transform:translateY(-1px)}
+.pill.lt{background:var(--bg);color:var(--ink)}
+.pill.ol{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.02em}
+.tag i{font-style:normal;border:1.5px solid currentColor;border-radius:999px;padding:3px 10px}
+.round{width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center}
+.round.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.round:disabled{opacity:.3;cursor:default}
+
+/* duyuru + menü */
+.ann{background:var(--ind);color:#fff;font-size:14px}
+.ann .w{display:flex;justify-content:center;align-items:center;gap:10px;min-height:44px;text-align:center;flex-wrap:wrap;padding-block:6px}
+.ann a{font-weight:600}
+.hd{position:sticky;top:0;z-index:50;padding:14px 0 0;pointer-events:none}
+.bar{pointer-events:auto;display:flex;align-items:center;gap:30px;background:#fff;border-radius:999px;padding:10px 12px 10px 28px;box-shadow:0 6px 28px rgba(27,26,31,.08)}
+.logo{font:400 27px Newsreader,Georgia,serif;letter-spacing:-.02em;text-decoration:none;margin-right:auto;white-space:nowrap}
+.bar nav{display:flex;gap:26px;align-items:center}
+.bar nav a{text-decoration:none;font-size:14.5px;display:flex;align-items:center;gap:6px}
+.bar nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.new{background:var(--sun);font-size:10.5px;font-weight:700;border-radius:4px;padding:1px 6px}
+.bar .pill{min-height:42px;padding:0 20px;font-size:14px}
+.mb{display:none;width:44px;height:44px;border:0;background:none;cursor:pointer}
+.mb svg{width:22px;height:22px;stroke:var(--ink);stroke-width:1.8}
+
+/* açılış slaytları */
+.hero{margin-top:-74px;position:relative}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;position:relative;overflow:hidden;min-height:min(760px,92vh);padding:150px 0 110px;display:flex;align-items:center}
+.slide:before{content:"";position:absolute;width:1400px;height:1400px;border-radius:50%;right:-520px;top:-260px;background:rgba(255,255,255,.07)}
+.slide.s1{background:var(--ind);color:#fff}
+.slide.s2{background:var(--lil)}
+.slide.s2:before{background:rgba(255,255,255,.35)}
+.slide.s3{background:var(--sage)}
+.slide.s3:before{background:rgba(255,255,255,.3)}
+.slide .w{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:56px;align-items:center;width:100%}
+.slide h1,.slide h2{font-size:clamp(44px,5.6vw,76px);line-height:1.02;margin-top:22px}
+.slide .sub{font-size:19px;margin-top:20px;max-width:30em;opacity:.85}
+.slide .pill{margin-top:34px}
+.slide .tag i{border-color:currentColor}
+.arch{border-radius:999px 999px 28px 28px;overflow:hidden;aspect-ratio:4/5;max-height:560px;justify-self:center;width:min(100%,440px)}
+.arch img{width:100%;height:100%;object-fit:cover}
+.slide.s2 .arch{border-radius:28px}
+.slide.s3 .arch{border-radius:50%;aspect-ratio:1}
+.hnav{position:absolute;left:0;right:0;bottom:34px}
+.hnav .w{display:flex;justify-content:space-between;align-items:center}
+.dots{display:flex;gap:8px;background:rgba(255,255,255,.85);border-radius:999px;padding:8px 12px}
+.dots button{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;padding:0;cursor:pointer}
+.dots button[aria-current=true]{background:var(--ink)}
+.hnav .arr{display:flex;gap:10px}
+.hnav .round{background:#fff;color:var(--ink)}
+
+/* konular */
+.topics{padding:96px 0 40px}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px max(20px,calc((100vw - 1240px)/2 + 3.5vw)) 18px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.tc{flex:0 0 200px;scroll-snap-align:start;background:#fff;border-radius:14px;padding:10px 10px 16px;text-decoration:none;text-align:center;transition:transform .2s}
+.tc:hover{transform:translateY(-4px)}
+.tc img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.tc b{display:block;font-weight:500;font-size:15px;margin-top:12px}
+.tc small{display:block;font-size:13px;color:var(--mute)}
+.rnav{display:flex;justify-content:flex-end;gap:10px}
+
+/* podcast */
+.pod{padding:72px 0 96px}
+.pod .w{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,80px)}
+.pcard{background:var(--ind);color:#fff;border-radius:28px;overflow:hidden;align-self:start}
+.pcard img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.pcard .in{padding:30px 32px 34px}
+.pcard h2{font-size:clamp(46px,5vw,64px)}
+.pcard p{opacity:.85;margin-top:12px}
+.pcard .pl{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.pcard .pl a{font-size:14px;border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 16px;text-decoration:none}
+.eps h3{font-size:30px;margin-bottom:8px}
+.ep{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;padding:26px 0;border-bottom:1px solid var(--line)}
+.ep .play{width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer;display:grid;place-items:center}
+.ep .play svg{width:18px;height:18px;fill:#fff}
+.ep h4{margin:0;font:400 24px/1.2 Newsreader,Georgia,serif}
+.ep p{color:var(--mute);margin-top:8px;font-size:15px}
+.ep .meta{display:flex;gap:14px;font-size:13px;color:var(--mute);margin-top:10px}
+.ep .now{font-size:13px;font-weight:600;color:var(--ind);margin-top:8px;display:none}
+.ep.on .now{display:block}
+.more{display:inline-block;margin-top:26px;font-weight:600;font-size:15px}
+
+/* hakkında */
+.about{padding:40px 0 96px}
+.about .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.about .ph{border-radius:28px;overflow:hidden;aspect-ratio:5/4}
+.about .ph img{width:100%;height:100%;object-fit:cover}
+.about h2{font-size:clamp(30px,3.4vw,42px);line-height:1.15}
+.about p{color:var(--mute);margin-top:18px;font-size:17px}
+.about .pill{margin-top:28px}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:56px;border-top:1px solid var(--line)}
+.ways div{padding:22px 24px 0 0}
+.ways div+div{padding-left:24px;border-left:1px solid var(--line)}
+.ways b{display:block;font:400 24px Newsreader,Georgia,serif}
+.ways span{color:var(--mute);font-size:14px}
+
+/* hizmetler */
+.svc{padding:24px 0 96px}
+.svc .top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
+.card{background:#fff;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.card .in{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:25px}
+.card p{color:var(--mute);font-size:14.5px;margin-top:8px}
+.card .pr{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card .pr b{font:400 22px Newsreader,Georgia,serif}
+.card .pr span{font-size:13px;color:var(--mute)}
+.card .pill{margin-top:16px;min-height:44px}
+
+/* atölye */
+.ws{background:var(--sage);position:relative;overflow:hidden;padding:96px 0}
+.ws:after{content:"";position:absolute;width:900px;height:900px;border-radius:50%;background:rgba(255,255,255,.35);right:-260px;top:140px}
+.ws .w{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.ws ul{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
+.ws li{display:flex;gap:12px;align-items:flex-start;font-size:16.5px}
+.ws li:before{content:"";flex:none;width:20px;height:20px;border-radius:50%;margin-top:2px;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.6 2.6L14 7.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.ws .price{display:flex;gap:18px;align-items:center;margin-top:30px;flex-wrap:wrap}
+.ws .price b{font:400 34px Newsreader,Georgia,serif}
+.ws .ph{border-radius:999px 999px 28px 28px;overflow:hidden;aspect-ratio:4/5;width:min(100%,440px);justify-self:center}
+.ws .ph img{width:100%;height:100%;object-fit:cover}
+.seats{font-size:14px;margin-top:14px}
+.seats i{display:inline-block;height:6px;width:160px;background:rgba(27,26,31,.15);border-radius:3px;vertical-align:middle;margin-left:10px;overflow:hidden;position:relative}
+.seats i:after{content:"";position:absolute;inset:0 auto 0 0;width:67%;background:var(--ink)}
+
+/* randevu */
+.book{padding:96px 0}
+.book .w{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px)}
+.book .lead{color:var(--mute);font-size:17px;margin-top:16px;max-width:28em}
+.facts{list-style:none;padding:0;margin:28px 0 0;border-top:1px solid var(--line)}
+.facts li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts li span{color:var(--mute)}
+form{background:#fff;border-radius:28px;padding:clamp(24px,3vw,40px);display:grid;gap:16px;align-content:start}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid transparent;border-radius:12px;min-height:52px;padding:0 16px;width:100%}
+textarea{min-height:100px;padding:14px 16px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ink);background:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:0 16px;min-height:42px;cursor:pointer;font-size:14.5px}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.err{color:#b3261e;font-size:14px;min-height:1.2em}
+form .pill{justify-self:start}
+.ok{display:none;background:#fff;border-radius:28px;padding:40px}
+.ok.on{display:block}
+.ok h3{font-size:34px}
+.ok p{color:var(--mute);margin:12px 0 24px}
+
+/* mektup */
+.nl{background:var(--pink);padding:88px 0}
+.nl .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.nl .ph{border-radius:28px;overflow:hidden;aspect-ratio:16/11}
+.nl .ph img{width:100%;height:100%;object-fit:cover}
+.nl h2{font-size:clamp(30px,3.4vw,42px)}
+.nl .row{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.nl input{flex:1 1 220px;background:#fff}
+.nl ul{margin:22px 0 0;padding-left:20px;color:#4a4549;font-size:15px;display:grid;gap:6px}
+.nl .msg{font-size:14px;margin-top:10px;min-height:1.3em;font-weight:500}
+
+footer{background:var(--bg);padding:72px 0 40px;font-size:14.5px}
+.fg{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:32px}
+.fg .logo{font-size:34px}
+.fg h4{margin:0 0 12px;font-size:14px;font-weight:600}
+.fg ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.fg a{text-decoration:none;color:var(--mute)}
+.fg a:hover{color:var(--ink)}
+.warn{margin-top:48px;padding:16px 20px;border-radius:14px;background:#fff;font-weight:500}
+.legal{margin-top:20px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mute);font-size:13px}
+
+@media(max-width:1000px){
+ .bar nav{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;align-items:flex-start;background:#fff;border-radius:24px;padding:18px 26px;box-shadow:0 10px 30px rgba(0,0,0,.1);gap:6px}
+ .bar nav.open{display:flex}
+ .bar nav a{font-size:18px;padding:8px 0}
+ .bar{position:relative}
+ .mb{display:grid;place-items:center}
+ .slide{min-height:0;padding:120px 0 120px}
+ .slide .w{grid-template-columns:minmax(0,1fr);gap:32px}
+ .arch{width:min(100%,320px);justify-self:start}
+ .pod .w,.about .w,.ws .w,.book .w,.nl .w{grid-template-columns:minmax(0,1fr)}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fg{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ws .ph{order:-1;width:min(100%,320px);justify-self:start}
+}
+@media(max-width:600px){
+ .bar{padding:8px 8px 8px 20px;gap:10px}
+ .logo{font-size:23px}
+ .bar .pill{display:none}
+ .cards,.two{grid-template-columns:minmax(0,1fr)}
+ .ways{grid-template-columns:minmax(0,1fr)}
+ .ways div,.ways div+div{padding:16px 0;border-left:0;border-bottom:1px solid var(--line)}
+ .tc{flex-basis:160px}
+ .hnav .arr{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="ann"><div class="w"><span>Ocak dönemi online grup atölyesine kayıtlar açıldı, kontenjan 12 kişi.</span><a href="#atolye">Bilgi al →</a></div></div>
+
+<header class="hd">
+ <div class="w">
+  <div class="bar">
+   <a class="logo" href="#ust">Defne Aksoy</a>
+   <nav id="nav" aria-label="Ana menü">
+    <a href="#hizmetler">Terapi</a>
+    <a href="#atolye">Atölyeler <span class="new">YENİ</span></a>
+    <a href="#divan">Divan podcast</a>
+    <a href="#konular">Konular</a>
+    <a href="#hakkimda">Hakkımda</a>
+    <a href="#mektup">Pazar Mektubu</a>
+   </nav>
+   <a class="pill" href="#randevu">Randevu al</a>
+   <button class="mb" id="mb" aria-label="Menü" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><path d="M3 8h18M3 16h18"/></svg></button>
+  </div>
+ </div>
+</header>
+
+<main id="ust">
+<section class="hero" aria-label="Öne çıkanlar">
+ <div class="slides" id="slides">
+  <article class="slide s1">
+   <div class="w">
+    <div>
+     <span class="tag"><i>Bireysel ve çift terapisi</i></span>
+     <h1>İlişkilerimiz, iç dünyamızın aynasıdır.</h1>
+     <p class="sub">Kaygıdan evliliğe, aile içi gerginliklerden yalnızlığa; Nişantaşı'ndaki ofiste ya da online, birlikte bakalım.</p>
+     <a class="pill lt" href="#randevu">Randevu al</a>
+    </div>
+    <div class="arch"><img src="img/p2.webp" alt="Gün ışığı alan bir odada koltuk ve fincan" width="1120" height="1400" fetchpriority="high"></div>
+   </div>
+  </article>
+  <article class="slide s2">
+   <div class="w">
+    <div>
+     <span class="tag"><i>Yeni atölye</i> 11 Ocak'ta başlıyor</span>
+     <h2>Bayram sofrasında sınır koymak.</h2>
+     <p class="sub">Geniş aile, beklentiler ve suçluluk duygusu üzerine üç haftalık online grup atölyesi.</p>
+     <a class="pill" href="#atolye">Yerinizi ayırtın</a>
+    </div>
+    <div class="arch"><img src="img/aile.webp" alt="Sofrada yemek yiyen bir aile" width="1200" height="800" loading="lazy"></div>
+   </div>
+  </article>
+  <article class="slide s3">
+   <div class="w">
+    <div>
+     <span class="tag"><i>Divan podcast</i> Her pazartesi yeni bölüm</span>
+     <h2>Başkasının hikâyesinde kendinizi duyun.</h2>
+     <p class="sub">Terapi odasına sık gelen sorular; isimleri ve ayrıntıları değiştirilmiş, izinli hikâyeler üzerinden.</p>
+     <a class="pill" href="#divan">Dinleyin</a>
+    </div>
+    <div class="arch"><img src="img/mikrofon.webp" alt="Mor arka plan önünde eski tip bir mikrofon" width="1200" height="800" loading="lazy"></div>
+   </div>
+  </article>
+ </div>
+ <div class="hnav"><div class="w"><div class="dots" id="dots" role="group" aria-label="Slayt seç"></div><div class="arr"><button class="round" id="hp" aria-label="Önceki slayt">←</button><button class="round" id="hn" aria-label="Sonraki slayt">→</button></div></div></div>
+</section>
+
+<section class="topics" id="konular">
+ <div class="w"><h2>Konuları keşfedin</h2></div>
+ <div class="rail" id="rail" tabindex="0" aria-label="Konular"></div>
+ <div class="w rnav"><button class="round o" id="rp" aria-label="Önceki konular">←</button><button class="round o" id="rn" aria-label="Sonraki konular">→</button></div>
+</section>
+
+<section class="pod" id="divan">
+ <div class="w">
+  <div class="pcard">
+   <img src="img/mikrofon.webp" alt="" width="1200" height="800" loading="lazy">
+   <div class="in">
+    <h2>Divan</h2>
+    <p>Defne Aksoy'la ilişkiler, aile ve bugünün Türkiye'sinde birlikte yaşamak üzerine haftalık sohbetler. Bölümlerdeki hikâyelerin isimleri ve ayrıntıları değiştirilmiştir.</p>
+    <div class="pl"><a href="#divan">Spotify</a><a href="#divan">YouTube</a><a href="#divan">Apple Podcasts</a></div>
+   </div>
+  </div>
+  <div class="eps">
+   <h3>Son bölümler</h3>
+   <div id="eps"></div>
+   <a class="more" href="#divan">Tüm bölümleri görün →</a>
+  </div>
+ </div>
+</section>
+
+<section class="about" id="hakkimda">
+ <div class="w">
+  <div class="ph"><img src="img/p1.webp" alt="Terapi odasında karşılıklı oturan iki kişi" width="1400" height="788" loading="lazy"></div>
+  <div>
+   <h2>Defne Aksoy, ilişkiler ve aile dinamikleri üzerine çalışan bir klinik psikolog.</h2>
+   <p>Bireyler, çiftler ve ailelerle çalışıyor; özellikle geniş aile ilişkileri, evlilik, ebeveynlik ve yurt dışına taşınma deneyimleri üzerine yoğunlaşıyor. Sistemik aile terapisi ve duygu odaklı çift terapisi yaklaşımlarını kullanıyor.</p>
+   <a class="pill" href="#randevu">Hakkımda daha fazlası</a>
+  </div>
+ </div>
+ <div class="w">
+  <div class="ways">
+   <div><b>Nişantaşı</b><span>Yüz yüze görüşmeler</span></div>
+   <div><b>Online</b><span>Türkiye ve yurt dışından</span></div>
+   <div><b>Türkçe ve İngilizce</b><span>Seans dilleri</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="svc" id="hizmetler">
+ <div class="w">
+  <div class="top"><h2>Birlikte çalışmanın yolları</h2><a class="more" href="#randevu" style="margin:0">Ücretsiz ön görüşme →</a></div>
+  <div class="cards" id="cards"></div>
+ </div>
+</section>
+
+<section class="ws" id="atolye">
+ <div class="w">
+  <div>
+   <span class="tag"><i>Online grup atölyesi</i> 11, 18 ve 25 Ocak</span>
+   <h2 style="margin-top:20px">Bayram sofrasında sınır koymak</h2>
+   <p style="margin-top:16px;font-size:17px;max-width:32em">"Ne zaman evleniyorsun?", "Neden bu kadar az geliyorsunuz?" Aile sevgisini kaybetmeden kendi alanınızı korumayı birlikte çalışıyoruz.</p>
+   <ul>
+    <li>Üç hafta, pazar akşamları 20:00'de 90 dakika</li>
+    <li>En fazla 12 kişilik küçük grup, kamera açmak isteğe bağlı</li>
+    <li>Her hafta çalışma kâğıtları ve kısa ev ödevleri</li>
+    <li>Kapanışta isteyenlere 20 dakikalık bireysel görüşme</li>
+   </ul>
+   <div class="price"><b>2.400 ₺</b><a class="pill" href="#randevu" data-topic="Atölye: Bayram sofrasında sınır koymak">Yerimi ayırt</a></div>
+   <p class="seats">12 yerden 8'i doldu <i aria-hidden="true"></i></p>
+  </div>
+  <div class="ph"><img src="img/cay.webp" alt="Tabağında bir fincan çay" width="1200" height="800" loading="lazy"></div>
+ </div>
+</section>
+
+<section class="book" id="randevu">
+ <div class="w">
+  <div>
+   <h2>İlk adım: 15 dakikalık ücretsiz ön görüşme</h2>
+   <p class="lead">Formu doldurun, iki iş günü içinde sizi arayalım. Ön görüşmede beklentilerinizi dinler, birlikte çalışmanın size uygun olup olmadığına beraber karar veririz.</p>
+   <ul class="facts">
+    <li>Adres<span>Teşvikiye Mah., Nişantaşı</span></li>
+    <li>Telefon<span>0212 555 07 18</span></li>
+    <li>Hafta içi<span>10:00–20:00</span></li>
+    <li>Cumartesi<span>10:00–15:00</span></li>
+   </ul>
+  </div>
+  <div>
+   <form id="bk" novalidate>
+    <div class="two">
+     <label>Ad soyad<input id="ad" autocomplete="name"></label>
+     <label>Telefon<input id="tl" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx"></label>
+    </div>
+    <label>Konu<select id="kn"></select></label>
+    <div><span style="font-size:14px;font-weight:500">Görüşme şekli</span><div class="chips" id="gs" role="group" aria-label="Görüşme şekli" style="margin-top:8px"><button type="button" aria-pressed="true">Yüz yüze</button><button type="button" aria-pressed="false">Online</button><button type="button" aria-pressed="false">Fark etmez</button></div></div>
+    <label>Size uygun zaman<select id="zm"><option>Hafta içi gündüz</option><option>Hafta içi akşam</option><option>Cumartesi</option></select></label>
+    <label>Eklemek istediğiniz bir not (isteğe bağlı)<textarea id="nt" placeholder="Paylaşmak istemezseniz boş bırakabilirsiniz"></textarea></label>
+    <p class="err" id="er" role="alert"></p>
+    <button class="pill" type="submit">Ön görüşme talep et</button>
+    <p style="font-size:13px;color:var(--mute)">Bilgileriniz yalnızca sizinle iletişim için kullanılır ve KVKK kapsamında korunur.</p>
+   </form>
+   <div class="ok" id="ok" role="status"><h3 id="okh"></h3><p id="okp"></p><button class="pill ol" type="button" id="again">Yeni talep</button></div>
+  </div>
+ </div>
+</section>
+
+<section class="nl" id="mektup">
+ <div class="w">
+  <div class="ph"><img src="img/bogaz.webp" alt="İstanbul Boğazı'nda bir vapur ve Eminönü silueti" width="1200" height="800" loading="lazy"></div>
+  <div>
+   <h2>Pazar Mektubu: ilişkiler üzerine haftada bir kısa yazı.</h2>
+   <form class="row" id="nlf" novalidate style="background:none;padding:0;border-radius:0;display:flex">
+    <input id="em" type="email" autocomplete="email" placeholder="E-posta adresiniz" aria-label="E-posta adresiniz">
+    <button class="pill" type="submit">Abone ol</button>
+   </form>
+   <p class="msg" id="nlm" role="status"></p>
+   <ul>
+    <li>Haftanın konusu ve üzerine düşünmek için bir soru</li>
+    <li>Divan'ın yeni bölümünden kısa notlar</li>
+    <li>Atölye ve etkinlik duyuruları, herkesten önce</li>
+   </ul>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="w">
+  <div class="fg">
+   <div><span class="logo">Defne Aksoy</span><p style="color:var(--mute);margin-top:10px;max-width:22em">Klinik psikolog. Bireysel, çift ve aile terapisi; Nişantaşı ve online.</p></div>
+   <div><h4>Terapi</h4><ul><li><a href="#hizmetler">Bireysel terapi</a></li><li><a href="#hizmetler">Çift terapisi</a></li><li><a href="#hizmetler">Aile danışmanlığı</a></li><li><a href="#hizmetler">Online seans</a></li></ul></div>
+   <div><h4>Keşfet</h4><ul><li><a href="#atolye">Atölyeler</a></li><li><a href="#divan">Divan podcast</a></li><li><a href="#konular">Konular</a></li><li><a href="#mektup">Pazar Mektubu</a></li></ul></div>
+   <div><h4>İletişim</h4><ul><li><a href="#randevu">Randevu al</a></li><li><a href="#randevu">0212 555 07 18</a></li><li><a href="https://www.google.com/maps/search/?api=1&query=Te%C5%9Fvikiye%20Ni%C5%9Fanta%C5%9F%C4%B1">Teşvikiye, Nişantaşı</a></li><li><a href="#mektup">Instagram · YouTube</a></li></ul></div>
+  </div>
+  <p class="warn">Kendinize ya da bir başkasına zarar verme düşünceniz varsa hemen 112 Acil Çağrı Merkezi'ni arayın. Bu site tıbbi tanı veya tedavi yerine geçmez.</p>
+  <div class="legal"><span>© 2026 Defne Aksoy · KVKK aydınlatma metni · Çerez politikası</span><span>Demo tasarım: kişi, podcast, atölye, adres ve ücretler örnektir. Fotoğraflar: Unsplash.</span></div>
+ </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const smooth=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+
+const TOPICS=[['aile','Aile ve sınırlar','Geniş aile, beklentiler'],['cift','Evlilik ve çift','İletişim, kriz, aldatılma'],['kaygi','Kaygı','Huzursuzluk, panik'],['tukenme','Tükenmişlik','İş, yorgunluk, anlam'],['ebeveyn','Ebeveynlik','Çocuk ve ergenle ilişki'],['yas','Yas ve kayıp','Ölüm, ayrılık, deprem'],['yalniz','Yalnızlık','Kalabalıkta yalnız olmak'],['goc','Gurbet ve göç','Taşınmak, geride kalanlar']];
+const EPS=[['Annem hâlâ odamı topluyor','Otuz dört yaşında, ailesinin yanında yaşayan bir danışan: aynı evde yetişkin olmak ve ayrışmak mümkün mü?','14 Aralık 2026','41 dk'],['Düğünü kim istedi?','Nişan, düğün masrafları ve iki ailenin beklentileri arasında sıkışan bir çift.','7 Aralık 2026','47 dk'],['Gitmek mi, kalmak mı?','Yurt dışından iş teklifi alan ve bunu ailesine nasıl söyleyeceğini bilemeyen biri.','30 Kasım 2026','38 dk']];
+const SVC=[['p5','Bireysel terapi','Kaygı, ilişkiler ve yaşam geçişleri için haftalık seanslar.','3.000 ₺','50 dk'],['cift','Çift terapisi','İletişim döngülerini görmek ve yeniden bağ kurmak için.','4.200 ₺','75 dk'],['p3','Aile danışmanlığı','Ebeveynler, yetişkin çocuklar ve geniş aileyle ortak görüşme.','4.800 ₺','90 dk'],['p4','Online seans','Türkiye dışından ya da evden; şifreli görüntülü görüşme.','3.000 ₺','50 dk']];
+
+/* çiz */
+$('rail').innerHTML=TOPICS.map(t=>`<a class="tc" href="#randevu" data-topic="${esc(t[1])}"><img src="img/${t[0]}.webp" alt="" loading="lazy" width="300" height="300"><b>${esc(t[1])}</b><small>${esc(t[2])}</small></a>`).join('');
+$('eps').innerHTML=EPS.map((e,i)=>`<article class="ep" data-i="${i}"><button class="play" type="button" aria-label="${esc(e[0])} bölümünü oynat"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z"/></svg></button><div><h4>${esc(e[0])}</h4><p>${esc(e[1])}</p><div class="meta"><span>${esc(e[2])}</span><span>${esc(e[3])}</span></div><p class="now">Demo: bu bölüm için ses dosyası yok.</p></div></article>`).join('');
+$('cards').innerHTML=SVC.map(s=>`<article class="card"><img src="img/${s[0]}.webp" alt="" loading="lazy" width="400" height="300"><div class="in"><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p><div class="pr"><b>${esc(s[3])}</b><span>${esc(s[4])}</span></div><a class="pill" href="#randevu" data-topic="${esc(s[1])}">Randevu al</a></div></article>`).join('');
+$('kn').innerHTML=['Henüz emin değilim',...SVC.map(s=>s[1]),'Atölye: Bayram sofrasında sınır koymak',...TOPICS.map(t=>t[1])].map(x=>`<option>${esc(x)}</option>`).join('');
+
+/* menü */
+const nav=$('nav'),mb=$('mb');
+mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');mb.setAttribute('aria-expanded',false)}});
+
+/* slaytlar */
+const sl=$('slides'),n=sl.children.length;
+$('dots').innerHTML=[...Array(n)].map((_,i)=>`<button type="button" aria-label="Slayt ${i+1}" data-i="${i}"></button>`).join('');
+const cur=()=>Math.round(sl.scrollLeft/sl.clientWidth);
+const goS=i=>sl.scrollTo({left:((i+n)%n)*sl.clientWidth,behavior:smooth()});
+const mark=()=>{const c=cur();[...$('dots').children].forEach((b,i)=>b.setAttribute('aria-current',i===c))};
+sl.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});mark();
+$('dots').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){goS(+b.dataset.i);stop()}});
+$('hp').addEventListener('click',()=>{goS(cur()-1);stop()});$('hn').addEventListener('click',()=>{goS(cur()+1);stop()});
+let auto=matchMedia('(prefers-reduced-motion:reduce)').matches?null:setInterval(()=>goS(cur()+1),7000);
+const stop=()=>{clearInterval(auto);auto=null};
+sl.addEventListener('pointerdown',stop);
+
+/* konular */
+const rail=$('rail'),step=d=>rail.scrollBy({left:d*(rail.firstElementChild.offsetWidth+16)*2,behavior:smooth()});
+$('rp').addEventListener('click',()=>step(-1));$('rn').addEventListener('click',()=>step(1));
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+/* konuyu forma taşı */
+document.addEventListener('click',e=>{const a=e.target.closest('[data-topic]');if(a){$('kn').value=a.dataset.topic}});
+
+/* podcast */
+$('eps').addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)return;const ep=b.closest('.ep');document.querySelectorAll('.ep.on').forEach(x=>x!==ep&&x.classList.remove('on'));ep.classList.toggle('on')});
+
+/* form */
+$('gs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$('gs').children].forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('bk').addEventListener('submit',e=>{
+ e.preventDefault();
+ const ad=$('ad').value.trim(),ph=$('tl').value.replace(/\D/g,'');
+ if(!ad){$('er').textContent='Lütfen adınızı ve soyadınızı yazın.';$('ad').focus();return}
+ if(ph.length<10){$('er').textContent='Lütfen geçerli bir telefon numarası girin.';$('tl').focus();return}
+ $('er').textContent='';
+ const gs=$('gs').querySelector('[aria-pressed=true]').textContent.toLowerCase();
+ $('okh').textContent='Teşekkürler, '+ad.split(' ')[0]+'.';
+ $('okp').textContent=`"${$('kn').value}" konusunda ön görüşme talebiniz alındı (${gs}, ${$('zm').value.toLowerCase()}). İki iş günü içinde sizi arayacağız. Demo sayfadır, talep gönderilmemiştir.`;
+ $('bk').hidden=true;$('ok').classList.add('on');
+ for(const id of['ad','tl','nt'])$(id).value='';
+});
+$('again').addEventListener('click',()=>{$('ok').classList.remove('on');$('bk').hidden=false});
+$('nlf').addEventListener('submit',e=>{
+ e.preventDefault();const v=$('em').value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){$('nlm').textContent='Lütfen geçerli bir e-posta adresi yazın.';return}
+ $('nlm').textContent='Teşekkürler! İlk mektup bu pazar gelecek. (Demo: kayıt yapılmadı.)';$('em').value='';
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

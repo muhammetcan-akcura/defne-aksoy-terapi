@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="bt-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2d6d3"/>
+      <stop offset="100%" stop-color="#f4efe8"/>
+    </linearGradient>
+    <linearGradient id="bt-chair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9cb3a6"/>
+      <stop offset="100%" stop-color="#5e8c77"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="bg-canvas" width="800" height="600" fill="url(#bt-bg)"/>
+  <circle cx="590" cy="180" r="145" fill="#f2b544" opacity="0.22"/>
+  <rect x="0" y="480" width="800" height="120" fill="#e6ddd1"/>
+
+  <g id="mg-person-chair">
+    <rect x="220" y="210" width="240" height="270" rx="64" fill="url(#bt-chair)"/>
+    <path d="M275 460 C275 355 315 315 365 315 C415 315 445 355 445 460 Z" fill="#2b2546"/>
+    <circle cx="360" cy="255" r="42" fill="#e8b89a"/>
+    <path d="M318 250 C318 205 402 205 402 250 C402 232 385 222 360 222 C335 222 318 232 318 250 Z" fill="#1b1a1f"/>
+    <path d="M320 390 L375 375 L430 390 L422 435 L375 422 L328 435 Z" fill="#ffffff" stroke="#ddd5ca" stroke-width="2"/>
+  </g>
+
+  <g id="fg-clarity">
+    <path d="M460 195 Q520 140 570 165 Q535 215 460 195 Z" fill="#f2b544"/>
+    <path d="M510 130 Q555 80 605 105 Q575 150 510 130 Z" fill="#dcc6dc"/>
+    <path d="M585 215 Q645 175 685 205 Q645 245 585 215 Z" fill="#c8d5cd"/>
+    <circle cx="495" cy="235" r="8" fill="#2b2546" opacity="0.6"/>
+    <circle cx="535" cy="205" r="5" fill="#f2b544"/>
+  </g>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="640" viewBox="0 0 800 640">
+  <defs>
+    <linearGradient id="rm-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4efe8"/>
+      <stop offset="100%" stop-color="#dcc6dc"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="bg-canvas" width="800" height="640" fill="url(#rm-bg)"/>
+  <circle cx="400" cy="320" r="245" fill="#ffffff" opacity="0.5"/>
+
+  <g id="mg-letter">
+    <rect x="180" y="235" width="380" height="250" rx="22" fill="#e8dfd3" stroke="#ddd5ca" stroke-width="3"/>
+    <rect x="215" y="135" width="310" height="240" rx="14" fill="#ffffff" stroke="#ddd5ca" stroke-width="2"/>
+    <line x1="255" y1="190" x2="430" y2="190" stroke="#2b2546" stroke-width="5" stroke-linecap="round"/>
+    <line x1="255" y1="225" x2="475" y2="225" stroke="#c8d5cd" stroke-width="4" stroke-linecap="round"/>
+    <line x1="255" y1="255" x2="445" y2="255" stroke="#c8d5cd" stroke-width="4" stroke-linecap="round"/>
+    <path d="M180 250 L370 380 L560 250 L560 485 L180 485 Z" fill="#f4efe8" stroke="#ddd5ca" stroke-width="3"/>
+    <circle cx="370" cy="378" r="26" fill="#d97d65"/>
+    <circle cx="370" cy="378" r="16" fill="none" stroke="#f4efe8" stroke-width="2"/>
+  </g>
+
+  <g id="fg-clock">
+    <circle cx="575" cy="215" r="78" fill="#2b2546"/>
+    <circle cx="575" cy="215" r="64" fill="#ffffff"/>
+    <path d="M575 215 L575 151 A64 64 0 0 1 639 215 Z" fill="#f2b544"/>
+    <line x1="575" y1="215" x2="575" y2="165" stroke="#2b2546" stroke-width="5" stroke-linecap="round"/>
+    <line x1="575" y1="215" x2="625" y2="215" stroke="#2b2546" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="575" cy="215" r="6" fill="#2b2546"/>
+  </g>
+
+  <g id="fg-sprig" fill="#5e8c77">
+    <path d="M145 480 Q190 420 245 385" fill="none" stroke="#3e6b65" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="180" cy="430" rx="18" ry="8" transform="rotate(-40 180 430)"/>
+    <ellipse cx="215" cy="405" rx="18" ry="8" transform="rotate(10 215 405)"/>
+  </g>
+</svg>

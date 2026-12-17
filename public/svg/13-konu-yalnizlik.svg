@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <defs>
+    <linearGradient id="yl-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2b2546"/>
+      <stop offset="100%" stop-color="#dcc6dc"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="bg-dusk" width="800" height="800" fill="url(#yl-bg)"/>
+
+  <g id="bg-buildings">
+    <rect x="440" y="160" width="240" height="480" rx="16" fill="#1b1a1f" opacity="0.45"/>
+    <rect x="480" y="210" width="52" height="68" rx="6" fill="#f2b544"/>
+    <rect x="575" y="210" width="52" height="68" rx="6" fill="#f4efe8" opacity="0.5"/>
+    <rect x="480" y="325" width="52" height="68" rx="6" fill="#f2d6d3" opacity="0.7"/>
+    <rect x="575" y="325" width="52" height="68" rx="6" fill="#f2b544"/>
+  </g>
+
+  <path id="mg-thread" d="M295 450 Q390 320 506 244" fill="none" stroke="#f2b544" stroke-width="3" stroke-dasharray="8 8"/>
+
+  <g id="fg-balcony">
+    <path d="M135 660 C135 505 175 455 235 455 C295 455 335 505 335 660 Z" fill="#5e8c77"/>
+    <circle cx="235" cy="385" r="44" fill="#e8b89a"/>
+    <path d="M191 380 C191 335 279 335 279 380 Z" fill="#1b1a1f"/>
+    <rect x="90" y="575" width="300" height="16" rx="8" fill="#1b1a1f"/>
+    <rect x="90" y="591" width="300" height="90" fill="#2b2546" opacity="0.8"/>
+  </g>
+</svg>

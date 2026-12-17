@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <defs>
+    <linearGradient id="gc-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c8d5cd"/>
+      <stop offset="100%" stop-color="#f4efe8"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="bg-sky" width="800" height="800" fill="url(#gc-bg)"/>
+  <circle cx="400" cy="240" r="120" fill="#f2b544" opacity="0.35"/>
+
+  <path id="bg-bridge" d="M80 490 Q210 380 340 490" fill="none" stroke="#2b2546" stroke-width="5"/>
+  <rect x="520" y="340" width="55" height="150" rx="6" fill="#dcc6dc"/>
+  <rect x="590" y="385" width="65" height="105" rx="6" fill="#2b2546" opacity="0.7"/>
+  <rect x="0" y="490" width="800" height="310" fill="#2b2546" opacity="0.12"/>
+
+  <g id="fg-suitcase">
+    <rect x="295" y="445" width="210" height="145" rx="22" fill="#d97d65"/>
+    <path d="M365 445 V415 H435 V445" fill="none" stroke="#2b2546" stroke-width="10" stroke-linecap="round"/>
+    <line x1="350" y1="445" x2="350" y2="590" stroke="#f2b544" stroke-width="10"/>
+    <line x1="450" y1="445" x2="450" y2="590" stroke="#f2b544" stroke-width="10"/>
+    <path d="M380 590 Q350 645 310 675 M400 590 Q400 660 415 695 M425 590 Q460 645 495 670" fill="none" stroke="#3e6b65" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <g id="fg-plane">
+    <path d="M220 280 Q400 185 575 235" fill="none" stroke="#2b2546" stroke-width="3" stroke-dasharray="8 8"/>
+    <polygon points="565,220 635,230 578,262 588,238" fill="#ffffff" stroke="#2b2546" stroke-width="3"/>
+  </g>
+</svg>

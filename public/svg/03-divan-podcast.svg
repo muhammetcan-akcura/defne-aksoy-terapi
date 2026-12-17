@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">
+  <defs>
+    <linearGradient id="pod-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2b2546"/>
+      <stop offset="100%" stop-color="#1a162e"/>
+    </linearGradient>
+    <linearGradient id="pod-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7cf72"/>
+      <stop offset="100%" stop-color="#d99326"/>
+    </linearGradient>
+    <linearGradient id="pod-wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#dcc6dc" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#f2b544" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#c8d5cd" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="bg-studio" width="960" height="600" fill="url(#pod-bg)"/>
+  <circle cx="480" cy="290" r="240" fill="#42396b" opacity="0.35"/>
+  <circle cx="480" cy="290" r="170" fill="none" stroke="#dcc6dc" stroke-width="1.5" opacity="0.25"/>
+  <circle cx="480" cy="290" r="290" fill="none" stroke="#c8d5cd" stroke-width="1.5" stroke-dasharray="6 10" opacity="0.2"/>
+
+  <g id="mg-waves" fill="none" stroke-linecap="round">
+    <path d="M90 300 Q220 210 350 300 T610 300 T870 300" stroke="url(#pod-wave)" stroke-width="4"/>
+    <path d="M120 325 Q245 395 370 315 T630 315 T840 315" stroke="#dcc6dc" stroke-width="2.5" opacity="0.5"/>
+    <path d="M150 270 Q260 190 390 280 T650 280 T820 280" stroke="#c8d5cd" stroke-width="2.5" opacity="0.45"/>
+  </g>
+
+  <g id="mg-profiles" opacity="0.9">
+    <path d="M135 460 C135 395 190 365 240 385 C270 398 282 430 275 460 Z" fill="#dcc6dc" opacity="0.22"/>
+    <circle cx="212" cy="315" r="46" fill="#dcc6dc" opacity="0.25"/>
+    <path d="M825 460 C825 395 770 365 720 385 C690 398 678 430 685 460 Z" fill="#c8d5cd" opacity="0.22"/>
+    <circle cx="748" cy="315" r="46" fill="#c8d5cd" opacity="0.25"/>
+  </g>
+
+  <g id="fg-microphone">
+    <rect x="470" y="385" width="20" height="125" rx="6" fill="#1b1a1f"/>
+    <ellipse cx="480" cy="512" rx="82" ry="16" fill="url(#pod-gold)"/>
+    <ellipse cx="480" cy="508" rx="82" ry="14" fill="#463d70"/>
+    <path d="M412 290 C412 365 548 365 548 290" fill="none" stroke="url(#pod-gold)" stroke-width="10" stroke-linecap="round"/>
+    <rect x="434" y="150" width="92" height="175" rx="46" fill="url(#pod-gold)"/>
+    <rect x="444" y="160" width="72" height="92" rx="36" fill="#2b2546" opacity="0.2"/>
+    <g stroke="#2b2546" stroke-width="3" stroke-linecap="round" opacity="0.7">
+      <line x1="452" y1="185" x2="508" y2="185"/>
+      <line x1="448" y1="202" x2="512" y2="202"/>
+      <line x1="448" y1="219" x2="512" y2="219"/>
+      <line x1="452" y1="236" x2="508" y2="236"/>
+    </g>
+    <circle cx="480" cy="285" r="10" fill="#2b2546"/>
+  </g>
+
+  <g id="fg-botanicals" fill="#c8d5cd">
+    <path d="M350 470 Q320 420 285 405 Q315 445 350 470 Z"/>
+    <path d="M610 470 Q640 420 675 405 Q645 445 610 470 Z" fill="#dcc6dc"/>
+  </g>
+</svg>
