@@ -1,0 +1,9 @@
+# Netlify ayarları. Next.js sitesi Netlify'ın Next.js desteğiyle (OpenNext) yayınlanır.
+# Bu dosya Netlify panelindeki Build command ve Publish directory ayarlarının yerine geçer.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  # Next.js 16 en az Node 20.9 ister
+  NODE_VERSION = "22"

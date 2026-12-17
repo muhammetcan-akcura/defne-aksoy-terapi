@@ -1,9 +1,11 @@
 // Sitenin tüm içeriği burada. Başka bir danışan için siteyi uyarlarken çoğunlukla yalnızca bu dosyayı değiştirmeniz yeterli.
 
 const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+// Netlify build sırasında sitenin ana adresini URL değişkeninde verir
+const netlifyUrl = process.env.URL
 
 export const site = {
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? (vercelUrl ? `https://${vercelUrl}` : 'http://localhost:3000'),
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? netlifyUrl ?? (vercelUrl ? `https://${vercelUrl}` : 'http://localhost:3000'),
   name: 'Defne Aksoy',
   jobTitle: 'Klinik Psikolog',
   title: 'Defne Aksoy | Klinik Psikolog, Beylikdüzü ve Online Terapi',
