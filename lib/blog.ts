@@ -9,6 +9,7 @@ import { postsE } from './posts/e-cocuk-ergen'
 import { postsF } from './posts/f-travma-yas'
 import { postsG } from './posts/g-yerel'
 import { taniUyarisi, type Post } from './posts/types'
+import { COCUK_ERGEN_YAYINDA, offPaths } from './services'
 
 export type { Block, Post } from './posts/types'
 
@@ -17,7 +18,7 @@ export const clusters: Record<string, string> = {
   B: 'Kaygı',
   C: 'Depresyon ve tükenmişlik',
   D: 'İlişki ve evlilik',
-  E: 'Çocuk, ergen ve ebeveynlik',
+  E: COCUK_ERGEN_YAYINDA ? 'Çocuk, ergen ve ebeveynlik' : 'Ebeveynlik',
   F: 'Travma, yas ve deprem',
   G: 'Yerel rehber',
 }
@@ -265,7 +266,8 @@ const basePosts: Post[] = [
   },
 ]
 
-export const posts: Post[] = [...basePosts, ...postsA, ...postsB, ...postsC, ...postsD, ...postsE, ...postsF, ...postsG]
+/** Beslediği sayfa kapalıysa (ör. çocuk-ergen sayfaları) yazı da yayından kalkar */
+export const posts: Post[] = [...basePosts, ...postsA, ...postsB, ...postsC, ...postsD, ...postsE, ...postsF, ...postsG].filter((p) => !offPaths.has(p.supports))
 
 export const getPost = (slug: string) => posts.find((p) => p.slug === slug)
 export const postsFor = (path: string) => posts.filter((p) => p.supports === path)

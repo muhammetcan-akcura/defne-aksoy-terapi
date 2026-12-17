@@ -4,7 +4,7 @@ import Breadcrumbs from '@/components/Breadcrumbs'
 import JsonLdScript from '@/components/JsonLdScript'
 import { about, site } from '@/lib/content'
 import { abs, pageMeta } from '@/lib/routes'
-import { KOSULLU_SAYFALAR_YAYINDA } from '@/lib/services'
+import { COCUK_ERGEN_YAYINDA, KOSULLU_SAYFALAR_YAYINDA } from '@/lib/services'
 
 // E-E-A-T sayfası: eğitim, sertifikalar, yaklaşımlar ve çalışma ilkeleri. Tüm yazar kutuları buraya link verir.
 export const metadata = pageMeta({
@@ -14,7 +14,7 @@ export const metadata = pageMeta({
 })
 
 const education = ['Psikoloji lisansı (2011)', 'Klinik psikoloji yüksek lisansı (2014)', 'Sistemik aile terapisi eğitimi, 2 yıl (2017)', 'Duygu odaklı çift terapisi (EFT) temel ve ileri eğitim (2019)', 'Bilişsel davranışçı terapi eğitimi ve süpervizyonu (2016)']
-const conditional = ['EMDR I. ve II. düzey eğitimi (2020)', 'Çocuk ve ergenlerle çalışma ve oyun terapisi eğitimi (2021)', 'WISC-IV uygulayıcı sertifikası (2018)', 'Cinsel terapi eğitimi (2022)']
+const conditional = ['EMDR I. ve II. düzey eğitimi (2020)', 'Cinsel terapi eğitimi (2022)', ...(COCUK_ERGEN_YAYINDA ? ['Çocuk ve ergenlerle çalışma ve oyun terapisi eğitimi (2021)', 'WISC-IV uygulayıcı sertifikası (2018)'] : [])]
 
 export default function Page() {
   return (

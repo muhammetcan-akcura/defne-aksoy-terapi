@@ -8,6 +8,13 @@
  */
 export const KOSULLU_SAYFALAR_YAYINDA = true
 
+/**
+ * Çocuk ve ergen sayfaları (çocuk-ergen, ergen, oyun terapisi, sınav kaygısı, psikolojik testler, WISC).
+ * Psikolog çocuk ve ergenlerle çalışmadığı için kapalı. Kapalıyken bu sayfalar ve bu sayfaları besleyen
+ * blog yazıları menüden, sitemap'ten ve iç linklerden kalkar. Ebeveyn danışmanlığı yetişkinlerle yapıldığı için açık kalır.
+ */
+export const COCUK_ERGEN_YAYINDA = false
+
 export type Section = { h: string; p?: string[]; ul?: string[] }
 export type Faq = { q: string; a: string }
 
@@ -15,6 +22,8 @@ export type Service = {
   slug: string
   parent?: string
   kosullu?: boolean
+  /** Çocuk ve ergen sayfası: COCUK_ERGEN_YAYINDA ile açılıp kapanır */
+  cocuk?: boolean
   /** Menüde, kartlarda ve formdaki konu listesinde görünen kısa ad */
   name: string
   h1: string
@@ -189,6 +198,7 @@ const all: Service[] = [
   {
     slug: 'cocuk-ergen-psikolog',
     kosullu: true,
+    cocuk: true,
     name: 'Çocuk ve ergen',
     h1: 'Beylikdüzü’nde çocuk ve ergen psikoloğu',
     title: 'Beylikdüzü’nde Çocuk ve Ergen Psikoloğu',
@@ -293,6 +303,7 @@ const all: Service[] = [
   {
     slug: 'psikolojik-testler',
     kosullu: true,
+    cocuk: true,
     name: 'Psikolojik testler',
     h1: 'Beylikdüzü’nde psikolojik testler ve değerlendirme',
     title: 'Beylikdüzü’nde Psikolojik Testler ve WISC-IV',
@@ -870,7 +881,7 @@ const all: Service[] = [
       {
         h: 'Nasıl çalışıyoruz?',
         p: [
-          'Genellikle 3-6 görüşme yaparız. Her görüşme sonunda evde deneyeceğiniz bir ya da iki küçük değişiklik belirler, bir sonraki görüşmede neler olduğuna birlikte bakarız. Çocuğunuzun bireysel desteğe ihtiyacı olduğunu düşünürsem [çocuk ve ergen görüşmelerine](/cocuk-ergen-psikolog) yönlendiririm.',
+          'Genellikle 3-6 görüşme yaparız. Her görüşme sonunda evde deneyeceğiniz bir ya da iki küçük değişiklik belirler, bir sonraki görüşmede neler olduğuna birlikte bakarız. Çocuğunuzun bireysel desteğe ihtiyacı olduğunu düşünürsem sizi çocuk ve ergenlerle çalışan bir uzmana yönlendiririm.',
         ],
       },
     ],
@@ -1063,12 +1074,16 @@ const all: Service[] = [
 
 const isOn = (s: Service): boolean => {
   if (s.kosullu && !KOSULLU_SAYFALAR_YAYINDA) return false
+  if (s.cocuk && !COCUK_ERGEN_YAYINDA) return false
   if (s.parent) {
     const p = all.find((x) => x.slug === s.parent)
     return !!p && isOn(p)
   }
   return true
 }
+
+/** Kapalı hizmet sayfalarının adresleri: bunları besleyen blog yazıları da yayından kalkar */
+export const offPaths = new Set(all.filter((s) => !isOn(s)).map((s) => (s.parent ? `/${s.parent}/${s.slug}` : `/${s.slug}`)))
 
 export const services = all.filter(isOn)
 export const topServices = services.filter((s) => !s.parent)

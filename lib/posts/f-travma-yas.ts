@@ -1,0 +1,86 @@
+import { taniUyarisi, type Post } from './types'
+
+// F kümesi: Travma ve yas
+export const postsF: Post[] = [
+  {
+    slug: 'yas-sureci',
+    title: 'Yas süreci: evreler gerçekten var mı?',
+    description:
+      'Yas süreci nasıl yaşanır? Beş evre modelinin sınırları, yasın inişli çıkışlı doğası, uzamış yas bozukluğunun işaretleri ve yas tutan birine nasıl destek olunur?',
+    cluster: 'F',
+    supports: '/bireysel-terapi/yas',
+    date: '2026-11-09',
+    updated: '2026-11-09',
+    minutes: 7,
+    img: '/img/yas.webp',
+    imgAlt: 'Sisli bir sabahta yalnız duran bir ağaç',
+    body: [
+      { p: 'Sevdiğimiz birini kaybettiğimizde çoğumuzun aklına “inkâr, öfke, pazarlık, depresyon, kabullenme” sıralaması gelir. Bu beş evre çok bilinir ama yası yaşayan birçok kişi kendini bu sıralamada bulamaz ve “Ben yanlış mı yas tutuyorum?” diye düşünür.' },
+      { h: 'Evreler bir sıra değil' },
+      { p: 'Beş evre modeli aslında ölümcül hastalığı olan kişilerin deneyimlerini anlatmak için geliştirildi ve sonradan yasa uyarlandı. Araştırmalar, yasın düzenli evrelerden geçen bir süreç olmadığını gösteriyor. Duygular dalgalar hâlinde gelir. Aynı gün içinde özlem, öfke, suçluluk ve hatta kısa süreli bir rahatlama birlikte yaşanabilir.' },
+      { p: 'Daha yararlı bir bakış, yası iki yön arasında gidip gelmek olarak görmektir: bir yanda kayba ve özleme dönmek, diğer yanda günlük hayata ve yeni düzene uyum sağlamaya çalışmak. Bu ikisi arasında gidip gelmek sağlıklıdır. Yalnızca birine takılıp kalmak zorlayıcı olur.' },
+      { h: 'Yasta sık yaşananlar' },
+      {
+        ul: [
+          'Kaybedilen kişiyi kalabalıkta görür gibi olmak, sesini duyar gibi olmak',
+          'Uyku ve iştah değişiklikleri, yorgunluk',
+          'Dikkat dağınıklığı ve unutkanlık',
+          '“Keşke” ile başlayan suçluluk düşünceleri',
+          'Özel günlerde, bayramlarda ve yıldönümlerinde duyguların yeniden yoğunlaşması',
+        ],
+      },
+      { p: 'Bunların hepsi yasın olağan parçalarıdır. Yas bir hastalık değildir ve “bitmesi gereken” belirli bir süresi yoktur.' },
+      { h: 'Uzamış yas ne zaman düşünülür?' },
+      { p: 'Bazı kişilerde yas zamanla yumuşamaz ve hayatı belirgin biçimde kısıtlamaya devam eder. DSM-5-TR’de tanımlanan uzamış yas bozukluğu, yetişkinlerde kayıptan en az 12 ay (çocuk ve ergenlerde en az 6 ay) sonra hâlâ kaybedilen kişiye yönelik yoğun özlem ya da onunla ilgili düşüncelerle meşguliyet olmasını ve buna yaşamı zorlayan başka belirtilerin eşlik etmesini ifade eder. Örneğin:' },
+      { ul: ['Ölümün gerçek olduğunu kabullenmekte büyük zorluk', 'Kimliğin bir parçasının da öldüğü hissi', 'Kaybı hatırlatan her şeyden yoğun biçimde kaçınma', 'Hayatın anlamsız geldiği duygusu', 'Yoğun duygusal uyuşukluk ve yalnızlık'] },
+      { note: taniUyarisi },
+      { h: 'Yas tutan birine nasıl destek olunur?' },
+      {
+        ul: [
+          '“Güçlü ol”, “Hayat devam ediyor” gibi cümleler yerine “Çok üzgünüm, buradayım” demek yeterlidir.',
+          'Kaybedilen kişinin adını anmaktan korkmayın. Çoğu yas tutan kişi, sevdiğinin unutulmasından korkar.',
+          'Somut yardım teklif edin: yemek götürmek, işleri halletmek, çocuklara bakmak.',
+          'Cenaze haftası geçtikten sonra da arayın. Destek genellikle insanların en çok ihtiyaç duyduğu dönemde azalır.',
+        ],
+      },
+      { p: 'Ani ya da travmatik bir kayıp yaşadıysanız, yas aylardır hayatınızı durdurmuşsa ya da yalnız kaldığınızı hissediyorsanız destek almak faydalı olabilir. Yas sürecinde nasıl çalıştığımı [yas terapisi](/bireysel-terapi/yas) sayfasında anlattım.' },
+    ],
+    sources: [{ name: 'American Psychiatric Association', url: 'https://www.psychiatry.org' }],
+  },
+  {
+    slug: 'emdr-hakkinda-merak-edilenler',
+    title: 'EMDR hakkında merak edilenler: 7 yanlış bilinen',
+    description:
+      'EMDR hipnoz mu, anıları siler mi, tek seansta işe yarar mı? EMDR terapisi hakkında en sık duyulan yanlış bilgiler ve araştırmaların gösterdikleri.',
+    cluster: 'F',
+    supports: '/bireysel-terapi/emdr',
+    date: '2026-12-07',
+    updated: '2026-12-07',
+    minutes: 6,
+    img: '/img/p3.webp',
+    imgAlt: 'Sakin bir terapi odasında koltuk ve bitki',
+    body: [
+      { p: 'EMDR son yıllarda çok konuşulan bir yöntem oldu. Bu ilgi beraberinde birçok yanlış bilgiyi de getirdi. Danışanlarımın ilk görüşmede en sık sorduğu soruları ve kısa yanıtlarını bir araya getirdim.' },
+      { h: '1. “EMDR bir tür hipnoz”' },
+      { p: 'Hayır. EMDR seansları boyunca tamamen uyanık ve bilinçlisiniz. Ne olup bittiğini fark eder, istediğiniz an süreci durdurabilirsiniz. Kontrol her zaman sizdedir.' },
+      { h: '2. “EMDR anıları siler”' },
+      { p: 'EMDR anıları silmez. Amaç, anının hâlâ taşıdığı yoğun duygusal ve bedensel yükü azaltmaktır. Olayı hatırlamaya devam edersiniz ama hatırladığınızda sizi aynı şiddette sarsmaz. Danışanlar bunu çoğu zaman “artık geçmişte kalmış gibi” diye anlatır.' },
+      { h: '3. “Sadece göz hareketleriyle yapılır”' },
+      { p: 'Göz hareketleri yöntemin en bilinen parçası, ama iki yönlü uyarım dokunma ya da seslerle de sağlanabilir. Daha önemlisi, göz hareketleri sürecin yalnızca bir aşamasıdır. EMDR öykü alma, hazırlık ve kaynak oluşturma gibi aşamaları da içeren sekiz aşamalı yapılandırılmış bir terapidir.' },
+      { h: '4. “Tek seansta her şey biter”' },
+      { p: 'Tek bir olaya bağlı travmalarda birkaç seansta belirgin bir değişim görülebilir. Ancak uzun süreli ya da çocukluktan gelen travmalarda süreç daha uzundur. Hazırlık aşamasını atlamak ve hızlı sonuç beklemek doğru değildir.' },
+      { h: '5. “Yalnızca büyük travmalar için”' },
+      { p: 'EMDR travma sonrası stres bozukluğu için geliştirildi ve en güçlü kanıt bu alanda. Bunun yanında panik, belirli fobiler, zorlayıcı yaşam olaylarının etkileri ve rahatsız edici anılar üzerinde de kullanılabiliyor. Her durumda uygun olup olmadığına ilk değerlendirmede birlikte karar veririz.' },
+      { h: '6. “Online EMDR yapılamaz”' },
+      { p: 'Uygun koşullar sağlandığında EMDR online da uygulanabilir. Kendi kendine dokunma gibi yöntemler kullanılır. Yine de bazı durumlarda yüz yüze çalışmayı öneririm. Bunu da ilk görüşmede birlikte değerlendiririz.' },
+      { h: '7. “Travmayı baştan sona anlatmam gerekecek”' },
+      { p: 'EMDR’nin birçok kişi için rahatlatıcı yanı, olayı ayrıntılı biçimde ve tekrar tekrar anlatmayı gerektirmemesidir. Anının hangi kısmının hâlâ rahatsız ettiğine odaklanırız. Ne kadarını paylaşacağınıza siz karar verirsiniz.' },
+      { note: taniUyarisi },
+      { p: 'Sürecin nasıl işlediğini, seans süresini ve ücretini [EMDR terapisi](/bireysel-terapi/emdr) sayfasında bulabilirsiniz.' },
+    ],
+    sources: [
+      { name: 'EMDR International Association', url: 'https://www.emdria.org' },
+      { name: 'Dünya Sağlık Örgütü', url: 'https://www.who.int' },
+    ],
+  },
+]

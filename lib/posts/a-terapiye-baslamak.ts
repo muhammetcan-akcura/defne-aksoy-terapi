@@ -47,7 +47,7 @@ export const postsA: Post[] = [
     slug: 'psikologa-anlattiklarim-gizli-kalir-mi',
     title: 'Psikoloğa anlattıklarım gizli kalır mı?',
     description:
-      'Terapide gizlilik nasıl işler? Psikoloğun bilgi paylaşmak zorunda olduğu istisnai durumlar, aileler, çiftler ve ergenlerle çalışırken gizlilik kuralları.',
+      'Terapide gizlilik nasıl işler? Psikoloğun bilgi paylaşmak zorunda olduğu istisnai durumlar, çift, aile ve online görüşmelerde gizlilik kuralları.',
     cluster: 'A',
     supports: '/',
     date: '2026-09-21',
@@ -72,8 +72,6 @@ export const postsA: Post[] = [
       { p: 'Bu durumlarda bile yalnızca gerekli olan bilgi paylaşılır ve mümkünse bu adım önceden sizinle konuşulur.' },
       { h: 'Çift ve aile görüşmelerinde gizlilik' },
       { p: 'Çift terapisinde birinizle yaptığım bireysel görüşmede anlatılanların ortak görüşmelere nasıl taşınacağını en başta birlikte belirleriz. Genel ilke, çift terapisini zedeleyecek sırların uzun süre saklanmamasıdır. Aile görüşmelerinde de her bireyin kendi alanı korunur.' },
-      { h: 'Ergenlerle çalışırken' },
-      { p: 'Ergen bir danışanın anlattıklarını ebeveynleriyle ayrıntılı olarak paylaşmam. Ebeveynlere genel gidişatı ve evde neler yapabileceklerini aktarırım. Gencin güvenliği risk altındaysa bu kural değişir ve bunu ilk görüşmede herkese açıkça söylerim.' },
       { h: 'Online görüşmelerde gizlilik' },
       { p: 'Online görüşmeler uçtan uca şifreli platformlar üzerinden yapılır ve kaydedilmez. Sizin tarafınızda da kulaklık kullanmanız ve başkalarının duyamayacağı bir oda seçmeniz gizliliğin önemli bir parçasıdır.' },
       { p: 'Gizlilikle ilgili her sorunuzu ilk görüşmede sormanızı öneririm. Beylikdüzü’ndeki [psikolog ofisimizde](/) ve online yaptığım görüşmelerin çalışma ilkelerini [hakkımda sayfasında](/hakkimda) da bulabilirsiniz.' },
